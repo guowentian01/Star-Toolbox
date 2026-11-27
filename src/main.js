@@ -16,6 +16,7 @@ const recent = require('./lib/recent');
 const tools = require('./lib/tools');
 const download = require('./lib/download');
 const systemTools = require('./lib/system-tools');
+const mole = require('./lib/mole');
 
 /** 仅允许这些协议由系统浏览器打开，白名单，防钓鱼 */
 const SAFE_URL = /^https?:\/\//i;
@@ -197,6 +198,23 @@ function registerIpc() {
   ipcMain.handle('mpv:quit', async () => {
     if (mpv) { mpv.destroy(); mpv = null; }
     return { ok: true };
+  });
+
+  // —— Mole 系统清理（外部 CLI mo，不打包二进制）——
+  // 只读：探测 / 状态 / 磁盘分析 / 应用列表 / 历史
+  ipcMain.handle('mole:probe', async () => mole.probe());
+  ipcMain.handle('mole:status', async () => mole.status());
+  ipcMain.handle('mole:analyze', async (_e, target) => mole.analyze(target));
+  ipcMain.handle('mole:uninstallList', async () => mole.uninstallList());
+  ipcMain.handle('mole:history', async () => mole.history());
+  // 删除类：先 dry-run 预览；真实执行必须在终端交互且前端带 confirmed 闸门
+  ipcMain.handle('mole:dryRun', async (_e, cmd) => mole.dryRun(cmd));
+  ipcMain.handle('mole:execute', async (_e, opts) => {
+    const cmd = opts && opts.cmd;
+    if (!opts || opts.confirmed !== true) {
+      return { ok: false, error: '未确认：必须先预览并要求用户显式确认后才可执行' };
+    }
+    return mole.executeInTerminal(cmd);
   });
 
   // —— 文件工具：Excel / PDF / 图片 / 文本 ——

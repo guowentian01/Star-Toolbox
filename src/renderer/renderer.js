@@ -289,6 +289,154 @@
     } else status('#text-status', r.error, true);
   }));
 
+  /* ---------- 系统清理（Mole CLI，仅 macOS） ---------- */
+  let moleState = null;
+  let cleanPreviewed = false;
+
+  async function initMole() {
+    if (!H.mole) return;
+    try { moleState = await H.mole.probe(); } catch (_) { moleState = null; }
+    const ok = !!(moleState && moleState.available);
+    const box = $('#clean-install-box');
+    const body = $('#clean-body');
+    if (box) box.style.display = ok ? 'none' : 'block';
+    if (body) body.style.display = ok ? 'block' : 'none';
+    if (ok) {
+      status('#clean-env', `已检测到 mo ${moleState.version || ''}（${moleState.path}）`);
+    }
+  }
+  // 进入该栏目时才探测，避免拖慢启动
+  $('#nav').addEventListener('click', (e) => {
+    const b = e.target.closest('.nav-item');
+    if (b && b.dataset.view === 'clean' && !moleState) initMole();
+  });
+
+  async function moleGuard() {
+    if (!moleState) moleState = await H.mole.probe();
+    if (!moleState.available) { toast('未检测到 mo，请先安装（见页面顶部说明）'); return false; }
+    return true;
+  }
+
+  // 系统状态
+  $('#mole-status-refresh').addEventListener('click', async () => {
+    if (!await moleGuard()) return;
+    status('#clean-env', '正在读取系统状态…');
+    const r = await H.mole.status();
+    if (!r.ok) { status('#clean-env', r.error || '读取失败', true); return; }
+    const d = r.data || {};
+    const cell = (label, val) => `<div class="mole-cell"><span class="mole-label">${label}</span><span class="mole-value">${val}</span></div>`;
+    const mem = d.memory || {};
+    $('#mole-status-box').innerHTML =
+      cell('健康评分', d.health_score != null ? d.health_score : '—') +
+      cell('CPU 占用', d.cpu && d.cpu.usage != null ? d.cpu.usage + '%' : '—') +
+      cell('内存占用', mem.used_percent != null ? mem.used_percent + '%' : '—') +
+      cell('运行时长', d.uptime || '—') +
+      cell('僵尸进程', d.zombie_count != null ? d.zombie_count : '—');
+    status('#clean-env', '系统状态已更新' + (d.process_stale ? '（进程数据为最近一次采样）' : ''));
+  });
+
+  // 缓存清理：先 dry-run 预览，确认后终端执行
+  $('#mole-clean-preview').addEventListener('click', async () => {
+    if (!await moleGuard()) return;
+    cleanPreviewed = false;
+    $('#mole-clean-exec').disabled = true;
+    status('#mole-clean-status', '正在生成预览（不删除任何文件）…');
+    const r = await H.mole.dryRun('clean');
+    const box = $('#mole-clean-preview-box');
+    if (r.ok) {
+      box.textContent = (r.raw || '').trim().slice(-12000) || '（命令未返回预览文本，请在终端中查看）';
+      cleanPreviewed = true;
+      $('#mole-clean-exec').disabled = false;
+      status('#mole-clean-status', '预览已生成。请核对后再点「确认并在终端执行」，在终端里逐项勾选。');
+    } else {
+      box.textContent = (r.raw || r.error || '预览失败').slice(-4000);
+      status('#mole-clean-status', r.error || '预览失败', true);
+    }
+  });
+  $('#mole-clean-exec').addEventListener('click', async () => {
+    if (!cleanPreviewed) { toast('请先预览'); return; }
+    if (!confirm('即将打开系统终端执行 mo clean。\n请在终端中逐项核对要清理的内容后再确认。\n\n确定继续吗？')) return;
+    status('#mole-clean-status', '正在打开系统终端…');
+    const r = await H.mole.execute('clean');
+    status('#mole-clean-status', r.ok ? '已在终端打开 mo clean，请在终端内完成确认' : (r.error || '执行失败'), !r.ok);
+    if (r.ok) toast('已在终端打开');
+  });
+
+  // 应用列表
+  $('#mole-apps-refresh').addEventListener('click', async () => {
+    if (!await moleGuard()) return;
+    status('#mole-apps-status', '正在读取应用列表…');
+    const r = await H.mole.uninstallList();
+    const box = $('#mole-apps-list'); box.innerHTML = '';
+    if (!r.ok) { status('#mole-apps-status', r.error || '读取失败', true); return; }
+    const apps = Array.isArray(r.data) ? r.data : (r.data && r.data.apps) || [];
+    if (!apps.length) { box.innerHTML = '<span class="muted">未读取到应用</span>'; return; }
+    for (const a of apps.slice(0, 200)) {
+      const el = document.createElement('div');
+      el.className = 'file-item';
+      const name = a.name || a.uninstall_name || a.bundle_id || '未命名';
+      const size = a.size ? ' · ' + fmtSize(a.size) : '';
+      el.innerHTML = `<span>▣</span><span style="flex:1">${escapeHtml(name)}${size}</span><button class="btn">终端卸载</button>`;
+      el.querySelector('button').addEventListener('click', async (ev) => {
+        ev.stopPropagation();
+        if (!confirm(`即将打开系统终端卸载「${name}」。\n默认保留个人数据，请在终端中核对后确认。\n\n确定继续吗？`)) return;
+        const rr = await H.mole.execute('uninstall');
+        toast(rr.ok ? '已在终端打开 mo uninstall' : (rr.error || '执行失败'));
+      });
+      box.appendChild(el);
+    }
+    status('#mole-apps-status', `共 ${apps.length} 个应用。点「终端卸载」后在终端里按提示选择目标应用。`);
+  });
+
+  // 磁盘分析
+  $('#mole-analyze-pick').addEventListener('click', async () => {
+    if (!await moleGuard()) return;
+    const dir = await H.openFolder();
+    if (!dir) return;
+    status('#mole-analyze-status', '正在分析 ' + dir + ' …');
+    const r = await H.mole.analyze(dir);
+    const box = $('#mole-analyze-list'); box.innerHTML = '';
+    if (!r.ok) { status('#mole-analyze-status', r.error || '分析失败', true); return; }
+    const d = r.data || {};
+    const partial = d.scan_status && d.scan_status !== 'complete';
+    const items = (d.large_files && d.large_files.length) ? d.large_files : (d.entries || []);
+    if (!items.length) box.innerHTML = '<span class="muted">该目录未发现大文件</span>';
+    for (const it of items.slice(0, 30)) {
+      const el = document.createElement('div');
+      el.className = 'file-item';
+      el.innerHTML = `<span>▢</span><span style="flex:1">${escapeHtml(it.name || it.path || '')}</span><span>${fmtSize(it.size)}</span>`;
+      el.addEventListener('click', () => { if (it.path) H.openPath(it.path); });
+      box.appendChild(el);
+    }
+    status('#mole-analyze-status',
+      `目录 ${dir} · 总大小 ${fmtSize(d.total_size)} · ${d.total_files || 0} 个文件` +
+      (partial ? ` · ⚠ 部分扫描（scan_status: ${d.scan_status}，部分目录无权限）` : ''));
+  });
+
+  // 清理历史
+  $('#mole-history-refresh').addEventListener('click', async () => {
+    if (!await moleGuard()) return;
+    const r = await H.mole.history();
+    const box = $('#mole-history-list'); box.innerHTML = '';
+    if (!r.ok) { toast(r.error || '读取失败'); return; }
+    const hd = r.data || {};
+    const sessions = Array.isArray(hd) ? hd : (hd.sessions || hd.events || []);
+    if (!sessions.length) { box.innerHTML = '<span class="muted">暂无清理记录</span>'; return; }
+    for (const s of sessions.slice(0, 50)) {
+      const el = document.createElement('div');
+      el.className = 'file-item';
+      el.innerHTML = `<span>◷</span><span style="flex:1">${escapeHtml(s.at || s.started_at || s.run_id || '')}</span><span>${escapeHtml(String(s.summary || s.count || ''))}</span>`;
+      box.appendChild(el);
+    }
+  });
+
+  // 安装命令复制 + 项目主页
+  $$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); toast('命令已复制'); }
+    catch (_) { toast('复制失败，请手动选择'); }
+  }));
+  $('#mole-link').addEventListener('click', (e) => { e.preventDefault(); H.openExternal('https://github.com/tw93/Mole'); });
+
   /* ---------- 菜单事件 ---------- */
   H.onMenu(async (payload) => {
     if (payload === 'menu:openMedia') {

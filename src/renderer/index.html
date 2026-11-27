@@ -19,6 +19,7 @@
       <button class="nav-item" data-view="doc">文档编辑</button>
       <button class="nav-item" data-view="download">下载</button>
       <button class="nav-item" data-view="files">文件工具</button>
+      <button class="nav-item" data-view="clean">系统清理</button>
     </nav>
     <div class="top-actions">
       <button class="icon-btn" id="btn-env" title="运行环境检测">⚙</button>
@@ -147,6 +148,61 @@
         </div>
         <textarea id="text-input" class="text-area" placeholder="输入或粘贴文本…"></textarea>
         <div class="status" id="text-status"></div>
+      </div>
+    </section>
+
+    <!-- 系统清理（Mole CLI，仅 macOS） -->
+    <section class="view" id="view-clean">
+      <h2>系统清理</h2>
+      <p class="muted">调用开源工具 Mole（<code>mo</code>，GPL-3.0，<a href="#" id="mole-link">项目主页</a>）清理系统缓存、卸载应用残留、分析磁盘。<b>本工具不内置任何清理二进制</b>，需先在本机安装；删除操作一律先预览、再在终端内逐项确认。</p>
+
+      <div id="clean-install-box" class="tool-card" style="display:none">
+        <div class="tool-card-head"><div><h3>未检测到 mo，请先安装</h3><p>Mole 需 macOS 12+（Intel / Apple Silicon 均可）。安装命令行版即可，图形界面版无需安装。</p></div></div>
+        <p class="muted" style="margin:8px 0">方式一 · Homebrew：</p>
+        <div class="toolbar"><code class="cmd-line">brew install mole</code><button class="btn" data-copy="brew install mole">复制</button></div>
+        <p class="muted" style="margin:12px 0 8px">方式二 · 脚本安装：</p>
+        <div class="toolbar"><code class="cmd-line">curl -fsSL https://raw.githubusercontent.com/tw93/mole/main/install.sh | bash</code><button class="btn" data-copy="curl -fsSL https://raw.githubusercontent.com/tw93/mole/main/install.sh | bash">复制</button></div>
+        <p class="muted" style="margin:12px 0 0">安装后请完全退出并重新打开☆Star工具箱☆。</p>
+      </div>
+
+      <div id="clean-body">
+        <div id="clean-env" class="status" style="margin-bottom:12px"></div>
+
+        <div class="tool-card">
+          <div class="tool-card-head"><div><h3>系统状态</h3><p>只读快照：健康评分 / CPU / 内存 / 磁盘 / 运行时长。对应 <code>mo status --json</code>。</p></div></div>
+          <div class="toolbar"><button class="btn primary" id="mole-status-refresh">刷新状态</button></div>
+          <div class="mole-grid" id="mole-status-box"><span class="muted">点击「刷新状态」查看</span></div>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-card-head"><div><h3>缓存清理（预览 → 确认）</h3><p>清理系统缓存、日志、临时文件与已卸载应用残留。先生成预览清单，确认后在系统终端逐项勾选执行。对应 <code>mo clean</code>。</p></div></div>
+          <div class="toolbar">
+            <button class="btn primary" id="mole-clean-preview">预览将清理的内容</button>
+            <button class="btn danger" id="mole-clean-exec" disabled>确认并在终端执行</button>
+          </div>
+          <pre class="mole-preview" id="mole-clean-preview-box">尚未预览。预览不会删除任何文件。</pre>
+          <div class="status" id="mole-clean-status"></div>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-card-head"><div><h3>应用卸载（列表 → 预览 → 确认）</h3><p>列出已安装应用，选中后在终端里用 <code>mo uninstall &lt;应用&gt;</code> 逐项卸载（默认保留个人数据）。对应 <code>mo uninstall --list</code>。</p></div></div>
+          <div class="toolbar"><button class="btn primary" id="mole-apps-refresh">刷新应用列表</button></div>
+          <div class="file-list" id="mole-apps-list"><span class="muted">点击「刷新应用列表」查看</span></div>
+          <div class="status" id="mole-apps-status"></div>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-card-head"><div><h3>磁盘分析</h3><p>选一个目录，列出其中的大文件 / 大文件夹（只读）。对应 <code>mo analyze --json &lt;目录&gt;</code>；部分目录无权限时会标注「部分扫描」。</p></div></div>
+          <div class="toolbar"><button class="btn primary" id="mole-analyze-pick">选择目录分析</button></div>
+          <div class="file-list" id="mole-analyze-list"><span class="muted">尚未选择目录</span></div>
+          <div class="status" id="mole-analyze-status"></div>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-card-head"><div><h3>清理历史</h3><p>查看 Mole 记录的清理活动。对应 <code>mo history --json</code>。</p></div></div>
+          <div class="toolbar"><button class="btn" id="mole-history-refresh">刷新历史</button></div>
+          <div class="file-list" id="mole-history-list"><span class="muted">点击「刷新历史」查看</span></div>
+        </div>
       </div>
     </section>
   </main>

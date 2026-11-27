@@ -67,6 +67,17 @@ contextBridge.exposeInMainWorld('starHost', {
     }
   },
 
+  // Mole 系统清理（外部 CLI mo，仅 macOS）
+  mole: {
+    probe: () => call('mole:probe'),
+    status: () => call('mole:status'),
+    analyze: (target) => call('mole:analyze', target),
+    uninstallList: () => call('mole:uninstallList'),
+    history: () => call('mole:history'),
+    dryRun: (cmd) => call('mole:dryRun', cmd),
+    execute: (cmd) => call('mole:execute', { cmd, confirmed: true })
+  },
+
   // Excel
   excel: {
     split: (files) => call('excel:split', files),
