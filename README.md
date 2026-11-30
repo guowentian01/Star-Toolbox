@@ -35,6 +35,8 @@ GPL-3.0-or-later。衍生改动同许可证。完整 GPL 声明见 `NOTICE.md`�
   - PDF 按页拆分 / 合并（pdf-lib）
   - 图片格式批量转换（系统 sips / ImageMagick）
   - 文本去重 / 去空行 / 大小写 / 倒序 / 统计
+- **系统清理**（仅 macOS）：调用本机已安装的开源 Mole CLI（`mo`）做系统状态、缓存清理预览、
+  应用卸载列表、磁盘分析；删除类操作一律先 `--dry-run` 预览，再在系统终端逐项确认
 - 在线工具入口 ffee.me，应用内一键用系统浏览器打开
 
 **已移除**（Windows 专属，无法在 mac 使用）：右键菜单管理（注册表）、Geek 卸载、Dism++、红果短剧。
@@ -44,12 +46,15 @@ GPL-3.0-or-later。衍生改动同许可证。完整 GPL 声明见 `NOTICE.md`�
 ```bash
 # macOS
 brew install mpv ffmpeg yt-dlp
+brew install mole            # 系统清理栏目所需的 Mole CLI（mo），仅 macOS
 
 # Linux (Debian/银河麒麟)
 sudo apt install mpv ffmpeg yt-dlp
 ```
 
 未安装某项不影响其他功能，设置（右上角 ⚙）里可查看检测状态。
+工具箱**不内置 `mo` 二进制**（Mole 为 GPL-3.0 的外部独立程序）：没装时「系统清理」栏目会显示
+`brew install mole` 与脚本安装两条命令，可一键复制，装完重启工具箱即可。
 
 ## 本地开发（Windows / macOS 通用）
 
@@ -62,16 +67,25 @@ npm start
 
 本仓库含 `.github/workflows/build-mac.yml`，在 macOS runner 上：
 1. 用系统 `sips` + `iconutil` 从 `build/icon.png` 生成 `build/icon.icns`；
-2. `npm install` 后 `npm run dist:mac` 产出 universal `.dmg`；
+2. `npm install` 后 `npm run dist:mac` 产出 arm64 `.dmg`；
 3. 上传为 Actions artifact；打 `v*` tag 时自动附到 Release。
 
-打包采用 ad-hoc 签名（无需 Apple 开发者账号），首次打开需右键 → 打开。
+## macOS 首次打开（未签名）
+
+dmg 未签名、未公证。把 `StarToolbox.app` 拖进「应用程序」后，右键图标 → 打开 → 再点「打开」。
+若系统提示「已损坏，无法打开」，在终端执行：
+
+```bash
+sudo xattr -dr com.apple.quarantine /Applications/StarToolbox.app
+```
+
+当前产物未签名、未公证（无需 Apple 开发者账号），首次打开需右键 → 打开。
 如需正式签名 + 公证，在 workflow 中加入 Apple Developer 证书与 `xcrun notarytool`
 （需配置 `APPLE_ID` / `APPLE_TEAM_ID` / `APPLE_APP_PASSWORD` secrets）。
 
 ```bash
 # 手动本地打包（仅 macOS 机器）
-npm run dist:mac          # universal (x64 + arm64)
+npm run dist:mac          # arm64（默认，Apple Silicon）
 npm run dist:mac:arm64
 npm run dist:mac:x64
 ```
