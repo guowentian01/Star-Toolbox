@@ -69,6 +69,21 @@ npm install
 npm start
 ```
 
+内置影视短剧的 `MyDouyin.app`（约 37 MB）不入仓库，本地开发前需自行补齐，否则只有「离线工具箱」可用、
+点「影视短剧」会提示找不到程序：
+
+```bash
+VERSION=0.2.97
+curl -fL -o /tmp/mydouyin.tar.gz \
+  "https://github.com/margbug01/MyDouyin/releases/download/v${VERSION}/mydouyin-${VERSION}-darwin-arm64.tar.gz"
+mkdir -p resources/helpers/mydouyin
+tar -xzf /tmp/mydouyin.tar.gz -C resources/helpers/mydouyin
+chmod +x resources/helpers/mydouyin/MyDouyin.app/Contents/MacOS/MyDouyin
+cp licenses/MyDouyin-Apache-2.0.txt resources/helpers/mydouyin/LICENSE-MyDouyin.txt
+```
+
+`resources/offline-tools/` 随仓库一起提供，无需额外准备。
+
 ## macOS 云打包（GitHub Actions）
 
 本仓库含 `.github/workflows/build-mac.yml`，在 macOS runner 上：
