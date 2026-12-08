@@ -51,6 +51,59 @@
   $$('[data-goto]').forEach(t => t.addEventListener('click', () => goto(t.dataset.goto)));
   $('#tile-online').addEventListener('click', () => H.openExternal('https://ffee.me/zh/'));
 
+  /* ---------- 内置工具：离线工具箱 / 影视短剧 ---------- */
+  function setBuiltinStatus(text, isError) {
+    const el = $('#builtin-status');
+    if (!el) return;
+    el.textContent = text || '';
+    el.classList.toggle('error', !!isError);
+  }
+
+  async function openOfflineTools() {
+    toast('正在打开离线工具箱…');
+    try {
+      const r = await H.offline.open();
+      if (r && r.ok) {
+        setBuiltinStatus('离线工具箱已在新窗口打开 · 全部本地资源，断网可用');
+      } else {
+        const msg = (r && r.error) || '打开失败';
+        setBuiltinStatus(msg, true);
+        toast(msg);
+      }
+    } catch (err) {
+      const msg = '打开失败：' + String((err && err.message) || err);
+      setBuiltinStatus(msg, true);
+      toast(msg);
+    }
+  }
+
+  async function openDouyin() {
+    try {
+      const r = await H.douyin.open();
+      if (r && r.ok) {
+        toast('影视短剧已启动');
+        setBuiltinStatus('影视短剧已在独立窗口启动。首次运行若提示「无法验证开发者」，请到「系统设置 → 隐私与安全性」点「仍要打开」。');
+      } else {
+        const msg = (r && r.error) || '启动失败';
+        setBuiltinStatus(msg, true);
+        toast(msg);
+      }
+    } catch (err) {
+      const msg = '启动失败：' + String((err && err.message) || err);
+      setBuiltinStatus(msg, true);
+      toast(msg);
+    }
+  }
+
+  const tileOffline = $('#tile-offline');
+  const tileDouyin = $('#tile-douyin');
+  const btnOffline = $('#open-offline');
+  const btnDouyin = $('#open-douyin');
+  if (tileOffline) tileOffline.addEventListener('click', openOfflineTools);
+  if (tileDouyin) tileDouyin.addEventListener('click', openDouyin);
+  if (btnOffline) btnOffline.addEventListener('click', openOfflineTools);
+  if (btnDouyin) btnDouyin.addEventListener('click', openDouyin);
+
   /* ---------- 环境检测 ---------- */
   async function loadEnv() {
     try {

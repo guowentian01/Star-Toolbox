@@ -1,0 +1,75 @@
+{
+  "name": "Star工具箱 — 纯本地文件处理",
+  "short_name": "Star工具箱",
+  "description": "75 个工具，全部在浏览器内完成，文件不上传",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f7f2",
+  "theme_color": "#b64f30",
+  "lang": "zh-CN",
+  "categories": [
+    "utilities",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "图片压缩",
+      "url": "/image/compress/"
+    },
+    {
+      "name": "图片批处理",
+      "url": "/image/batch/"
+    },
+    {
+      "name": "HEIC 转 JPG",
+      "url": "/image/heic/"
+    },
+    {
+      "name": "图片标注与打码",
+      "url": "/image/annotate/"
+    },
+    {
+      "name": "PDF 合并",
+      "url": "/pdf/merge/"
+    },
+    {
+      "name": "JSON 格式化",
+      "url": "/text/json-format/"
+    },
+    {
+      "name": "二维码",
+      "url": "/dev/qrcode/"
+    },
+    {
+      "name": "SVG 优化",
+      "url": "/image/svg-optimize/"
+    },
+    {
+      "name": "网站图标生成",
+      "url": "/image/favicon/"
+    },
+    {
+      "name": "代码格式化",
+      "url": "/text/code-format/"
+    }
+  ]
+}

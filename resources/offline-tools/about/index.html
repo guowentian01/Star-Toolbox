@@ -1,0 +1,249 @@
+<!doctype html>
+
+<html lang="zh-CN">
+
+<head>
+<base href="../">
+
+
+
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<meta name="renderer" content="webkit">
+
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+<meta name="applicable-device" content="pc,mobile">
+
+<meta name="author" content="Star工具箱">
+
+<link rel="manifest" href="manifest.webmanifest">
+
+<meta name="theme-color" content="#b64f30" media="(prefers-color-scheme:light)">
+
+<meta name="theme-color" content="#20251f" media="(prefers-color-scheme:dark)">
+
+<meta name="color-scheme" content="light dark">
+
+<script>try{var t=localStorage.getItem('tw:theme');if(t==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+
+<link rel="stylesheet" href="assets/style.css?v=2">
+
+<link rel="stylesheet" href="assets/ui-2026.css">
+
+<title>隐私与技术说明 — 文件为什么不上传 | Star工具箱</title>
+
+<meta name="description" content="了解Star工具箱的本地文件处理方式、第三方引擎与访问统计请求、浏览器存储及能力限制，并通过开发者工具核验。">
+
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+
+<link rel="canonical" href="https://star-toolbox.local/about/">
+
+<meta property="og:type" content="website">
+
+<meta property="og:title" content="隐私与技术说明 — 文件为什么不上传 | Star工具箱">
+
+<meta property="og:description" content="了解Star工具箱的本地文件处理方式、第三方引擎与访问统计请求、浏览器存储及能力限制，并通过开发者工具核验。">
+
+<meta property="og:url" content="https://star-toolbox.local/about/">
+
+<meta property="og:site_name" content="Star工具箱">
+
+<meta property="og:image" content="assets/og.png">
+
+<meta property="og:image:width" content="1200">
+
+<meta property="og:image:height" content="630">
+
+<meta property="og:image:alt" content="Star工具箱 — 文件内容在浏览器本地处理">
+
+<meta property="og:locale" content="zh_CN">
+
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="twitter:title" content="隐私与技术说明 — 文件为什么不上传 | Star工具箱">
+
+<meta name="twitter:description" content="了解Star工具箱的本地文件处理方式、第三方引擎与访问统计请求、浏览器存储及能力限制，并通过开发者工具核验。">
+
+<meta name="twitter:image" content="assets/og.png">
+
+<meta name="twitter:url" content="https://star-toolbox.local/about/">
+
+<meta name="twitter:image:alt" content="Star工具箱 — 文件内容在浏览器本地处理">
+
+
+
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+<script type="application/ld+json" id="page-schema">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://star-toolbox.local/#website","name":"Star工具箱","url":"https://star-toolbox.local/","inLanguage":"zh-CN"},{"@type":"AboutPage","@id":"https://star-toolbox.local/about/#webpage","url":"https://star-toolbox.local/about/","name":"隐私与技术说明 — 文件为什么不上传 | Star工具箱","description":"了解Star工具箱的本地文件处理方式、第三方引擎与访问统计请求、浏览器存储及能力限制，并通过开发者工具核验。","inLanguage":"zh-CN","isPartOf":{"@id":"https://star-toolbox.local/#website"}}]}</script>
+
+</head>
+
+<body>
+
+<!-- 静态预渲染 · 75 个工具 · 生成于 2026-10-29 -->
+
+<a class="skip" href="#app">跳到主内容</a>
+
+
+
+<header class="hdr">
+
+  <div class="wrap hdr-in">
+
+    <a class="brand" href="">
+
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 100 100" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M3 21V6.2A3.2 3.2 0 0 1 6.2 3H21"/><path d="M79 3h14.8A3.2 3.2 0 0 1 97 6.2V21"/><path d="M97 79v14.8a3.2 3.2 0 0 1-3.2 3.2H79"/><path d="M21 97H6.2A3.2 3.2 0 0 1 3 93.8V79"/><circle cx="50" cy="50" r="24.6" stroke-dasharray="32.8 5.8" stroke-dashoffset="-2.9"/><circle cx="50" cy="50" r="18.4" fill="currentColor" stroke="none"/><path d="M50 3.2v20M50 76.8v20M3.2 50h20M76.8 50h20"/></svg></span>
+
+      <span class="brand-txt">Star工具箱</span>
+
+    </a>
+
+
+
+    <nav class="nav" id="nav" aria-label="分类导航"></nav>
+
+
+
+    <div class="hdr-act">
+
+      <button class="icon-btn" id="searchBtn" title="搜索工具 ( / )" aria-label="搜索工具">
+
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+
+      </button>
+
+      <button class="icon-btn" id="themeBtn" title="切换主题" aria-label="切换主题">
+
+        <svg class="i-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.1 5.1l1.4 1.4M17.5 17.5l1.4 1.4M18.9 5.1l-1.4 1.4M6.5 17.5l-1.4 1.4"/></svg>
+
+        <svg class="i-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+
+      </button>
+
+    </div>
+
+  </div>
+
+</header>
+
+
+
+<main id="app" tabindex="-1" data-view="about"><div class="wrap tool prose"><div class="crumb"><a href="">首页</a><span>/</span>关于</div><h1 style="font-size: 25px; margin-bottom: 8px;">文件不上传，是怎么做到的</h1><p>本站不提供文件处理后端。所选文件由各工具在浏览器内读取和处理，当前实现不会将所选文件内容发送到处理服务器。页面仍会请求本站静态资源；部分工具首次使用时还会从第三方 CDN 加载处理引擎，访问统计也会向统计服务发送页面访问事件。</p><h2 id="how">如何自己验证</h2><ol style="padding-left: 20px;"><li>打开浏览器开发者工具（F12）→ Network 面板 → 勾选 Preserve log。</li><li>随便选一个图片工具，拖入一张图片并转换。</li><li>观察网络请求：可能包括本站静态资源、部分工具首次使用时的第三方 CDN 引擎，以及页面访问统计请求。工具处理代码不会主动把所选文件内容发送到处理服务器；可检查具体请求的 URL、请求体和发起代码。首页计数器仅记录 fetch / XHR 请求次数，不检查请求内容，也不覆盖全部联网方式，不能据此证明请求是否包含文件。</li><li>断网后可使用已加载且不依赖外部服务的工具；依赖 CDN 的功能在引擎未缓存时无法启动，不能假定所有工具离线可用。</li></ol><h2>各类工具的实现方式</h2><table class="tbl"><thead><tr><th>分类</th><th>技术</th><th>说明</th></tr></thead><tbody><tr><td>图片</td><td>Canvas 2D / createImageBitmap</td><td>重绘后重新编码；PNG/JPG/WebP 使用浏览器支持的编码器，BMP/ICO 使用工具自带编码逻辑；HEIC 先用系统解码，不行再从 CDN 加载 libheif 引擎</td></tr><tr><td>PDF</td><td>pdf-lib + pdf.js</td><td>所需处理引擎已内置，文件内容在浏览器内处理；缓存、下载和设备存储由浏览器管理</td></tr><tr><td>文本</td><td>原生 JS</td><td>JSON / CSV / diff 均为本地字符串运算</td></tr><tr><td>音频</td><td>WebAudio + lamejs</td><td>decodeAudioData 解码，自写 WAV 编码器，MP3 走 lamejs</td></tr><tr><td>视频转 GIF</td><td>video + Canvas + 自写 GIF89a 编码器</td><td>逐帧抽图 → 中位切分调色板 → LZW 压缩，纯 JS 完成</td></tr></tbody></table><h2>数据留存</h2><p>页面访问统计使用百度统计，并可能设置 <code>HMACCOUNT</code> 这类 Cookie 来区分访客并统计页面访问。该统计请求会把访问信息发送给第三方统计服务；本站工具处理代码不会主动附带所选文件内容。可在浏览器开发者工具的 Network 面板检查实际请求。<br><br>本站自己的 localStorage 用于保存主题偏好（<code>tw:theme</code>）和最近使用过的工具 id（<code>tw:recent</code>）。应用不会把文件内容写入本站 localStorage；浏览器缓存、下载目录及浏览器自身的数据管理规则不受本站控制。</p><h2>限制</h2><ul><li>处理能力受浏览器解码器限制：HEIC 由「HEIC 照片转换」用 libheif 引擎解码（已内置），HEVC 视频等其他专业编码未必能解。</li><li>音视频与大批量图片处理较耗内存；没有适用于所有设备的固定文件上限，建议从较小文件开始并留意浏览器内存。</li><li>本站当前提供音频格式转换与剪辑、视频提取音频、视频转 GIF、视频截帧和 GIF 工具箱，不提供通用视频转码功能。</li></ul><div style="margin-top: 28px;"><a class="btn btn-ghost" href="">← 返回工具列表</a></div></div></main>
+
+
+
+<footer class="ftr">
+
+  <div class="wrap ftr-in">
+
+    <div class="ftr-col">
+
+      <div class="brand brand-sm">
+
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 100 100" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M3 21V6.2A3.2 3.2 0 0 1 6.2 3H21"/><path d="M79 3h14.8A3.2 3.2 0 0 1 97 6.2V21"/><path d="M97 79v14.8a3.2 3.2 0 0 1-3.2 3.2H79"/><path d="M21 97H6.2A3.2 3.2 0 0 1 3 93.8V79"/><circle cx="50" cy="50" r="24.6" stroke-dasharray="32.8 5.8" stroke-dashoffset="-2.9"/><circle cx="50" cy="50" r="18.4" fill="currentColor" stroke="none"/><path d="M50 3.2v20M50 76.8v20M3.2 50h20M76.8 50h20"/></svg></span>
+
+        <span class="brand-txt">Star工具箱</span>
+
+      </div>
+
+      <p class="ftr-note">文件内容在浏览器本地处理，本站不将所选文件上传到处理服务器。<br>所需处理引擎已内置，全部功能离线可用；缓存、站点存储和已下载文件由浏览器管理，关闭标签页不代表自动清除。</p>
+
+    </div>
+
+    <div class="ftr-col">
+
+      <h4>分类</h4>
+
+      <div id="ftrNav" class="ftr-links"></div>
+
+    </div>
+
+    <div class="ftr-col">
+
+      <h4>关于</h4>
+
+      <div class="ftr-links">
+
+        <a href="about/" data-link="about">隐私与技术说明</a>
+
+        <a href="about/#how" data-link="about-how">如何核验网络请求</a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="wrap ftr-bottom">
+
+    <span>© <span id="year"></span> Star工具箱 · 无需注册，永远免费</span>
+
+    <span class="ftr-badge">文件内容本地处理</span>
+
+  </div>
+
+</footer>
+
+
+
+<div class="toast-wrap" id="toastWrap" role="status" aria-live="polite"></div>
+
+
+
+<div class="modal" id="modal" hidden>
+
+  <div class="modal-bd" data-close></div>
+
+  <div class="modal-box" role="dialog" aria-modal="true" aria-label="搜索工具">
+
+    <div class="modal-search">
+
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+
+      <input id="searchInput" type="search" placeholder="搜索工具，例如 png、pdf、json…" autocomplete="off" spellcheck="false">
+
+      <kbd>ESC</kbd>
+
+    </div>
+
+    <div class="modal-list" id="searchList"></div>
+
+  </div>
+
+</div>
+
+
+
+<script>window.__STATIC__=true;</script>
+
+<script src="assets/analytics.js" defer></script>
+
+<script src="assets/app.js?v=2" defer></script>
+
+<script src="assets/ui-2026.js?v=2" defer></script>
+
+
+
+
+
+<script>
+
+if ('serviceWorker' in navigator) {
+
+  addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+
+}
+
+</script>
+
+</body>
+
+</html>
+

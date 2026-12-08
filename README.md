@@ -15,7 +15,8 @@ GPL-3.0-or-later。衍生改动同许可证。完整 GPL 声明见 `NOTICE.md`�
 渲染层  src/renderer/*   界面与交互（复用 web/index.html 视觉 + star-modules 模块思路）
 安全桥  src/preload.js   contextBridge 白名单，渲染层拿不到 fs / child_process
 宿主层  src/main.js      窗口、菜单、外链白名单、本地媒体 Range 服务、IPC handlers
-工具层  src/lib/*         Excel OOXML / PDF / 转码 / 下载 / 系统工具探测
+工具层  src/lib/*         Excel OOXML / PDF / 转码 / 下载 / 系统工具探测 / 离线站点服务 / 内置程序启动
+资源层  resources/*       离线工具箱静态站点、MyDouyin.app（打包时经 extraResources 放进 .app 内）
 引擎层  系统 mpv          外部独立程序 + JSON IPC，不打包 mpv 二进制
 ```
 
@@ -37,9 +38,14 @@ GPL-3.0-or-later。衍生改动同许可证。完整 GPL 声明见 `NOTICE.md`�
   - 文本去重 / 去空行 / 大小写 / 倒序 / 统计
 - **系统清理**（仅 macOS）：调用本机已安装的开源 Mole CLI（`mo`）做系统状态、缓存清理预览、
   应用卸载列表、磁盘分析；删除类操作一律先 `--dry-run` 预览，再在系统终端逐项确认
+- **离线工具箱**：内置 118 页静态网页工具集（75 个工具，图片 / PDF / 文本 / 开发 / 媒体），
+  全部资源本地化，**断网可用**。主进程起一个只监听 `127.0.0.1` 的静态服务，独立窗口加载
+- **影视短剧**：内置 **MyDouyin 0.2.97**（Apache-2.0 开源，红果短剧 / 抖音 / TikTok / B站 /
+  YouTube / 人人视频 / TVBox / 番茄小说 八合一），独立进程启动，需联网
 - 在线工具入口 ffee.me，应用内一键用系统浏览器打开
 
-**已移除**（Windows 专属，无法在 mac 使用）：右键菜单管理（注册表）、Geek 卸载、Dism++、红果短剧。
+**已移除**（Windows 专属，无法在 mac 使用）：右键菜单管理（注册表）、Geek 卸载、Dism++。
+影视客户端不再使用闭源的红果短剧播放器，改为内置 Apache-2.0 的 MyDouyin（见 `NOTICE.md` 第 9 节）。
 
 ## 系统依赖（按需安装）
 

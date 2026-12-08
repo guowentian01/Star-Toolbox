@@ -51,6 +51,8 @@
         <button class="tile" data-goto="files"><img class="tile-ic" src="assets/icons/app.png" alt=""><span class="tile-name">文件工具</span><span class="tile-hint">Excel / PDF / 图片 / 文本</span></button>
         <button class="tile" data-goto="download"><img class="tile-ic" src="assets/icons/video-file.png" alt=""><span class="tile-name">视频下载</span><span class="tile-hint">yt-dlp 外部程序</span></button>
         <button class="tile" id="tile-online"><img class="tile-ic" src="assets/icons/hero.png" alt=""><span class="tile-name">在线工具</span><span class="tile-hint">ffee.me · 1000+ 免费工具 ↗</span></button>
+        <button class="tile" id="tile-offline"><img class="tile-ic" src="assets/icons/toolbox.svg" alt=""><span class="tile-name">离线工具箱</span><span class="tile-hint">75 个工具 · 完全离线</span></button>
+        <button class="tile" id="tile-douyin"><img class="tile-ic" src="assets/icons/video-file.png" alt=""><span class="tile-name">影视短剧</span><span class="tile-hint">红果 / 抖音 / B站 · 需联网</span></button>
       </div>
     </section>
 
@@ -149,6 +151,16 @@
         <textarea id="text-input" class="text-area" placeholder="输入或粘贴文本…"></textarea>
         <div class="status" id="text-status"></div>
       </div>
+
+      <div class="tool-card">
+        <div class="tool-card-head"><img class="tool-card-ic" src="assets/icons/toolbox.svg" alt=""><div><h3>内置工具</h3><p>离线网页工具集与影视短剧客户端，各自独立窗口运行，不占用主程序。</p></div></div>
+        <div class="toolbar">
+          <button class="btn primary" id="open-offline">打开离线工具箱</button>
+          <button class="btn" id="open-douyin">启动影视短剧</button>
+        </div>
+        <p class="muted" style="margin:0">离线工具箱：75 个工具全在本地，断网可用。影视短剧：红果短剧、抖音、TikTok、B 站、YouTube 等八合一，需要联网。</p>
+        <div class="status" id="builtin-status"></div>
+      </div>
     </section>
 
     <!-- 系统清理（Mole CLI，仅 macOS） -->
@@ -208,7 +220,7 @@
   </main>
 
   <footer class="footer">
-    <span>☆Star工具箱☆ · GPL-3.0-or-later · 开物 Kaiwu v0.4.4 非官方衍生版</span>
+    <span>☆Star工具箱☆ · GPL-3.0-or-later · star · 跨平台版</span>
     <span id="env-info"></span>
   </footer>
 </div>

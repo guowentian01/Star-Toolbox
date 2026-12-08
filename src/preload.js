@@ -116,6 +116,18 @@ contextBridge.exposeInMainWorld('starHost', {
     }
   },
 
+  // 内置工具：离线工具箱（本地静态站点，完全离线）
+  offline: {
+    probe: () => call('offline:probe'),
+    open: () => call('offline:open')
+  },
+
+  // 内置工具：影视短剧（MyDouyin.app，八合一，需联网）
+  douyin: {
+    probe: () => call('douyin:probe'),
+    open: () => call('douyin:open')
+  },
+
   // 菜单事件（主进程菜单 → 渲染层）
   onMenu: (callback) => {
     const handler = (payload) => { if (typeof callback === 'function') callback(payload); };

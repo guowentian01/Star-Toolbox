@@ -1,0 +1,245 @@
+<!doctype html>
+
+<html lang="zh-CN">
+
+<head>
+<base href="../../"><meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<meta name="renderer" content="webkit">
+
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+<meta name="applicable-device" content="pc,mobile">
+
+<meta name="author" content="Star工具箱">
+
+<link rel="manifest" href="https://star-toolbox.local/manifest.webmanifest">
+
+<meta name="theme-color" content="#b64f30" media="(prefers-color-scheme:light)">
+
+<meta name="theme-color" content="#20251f" media="(prefers-color-scheme:dark)">
+
+<meta name="color-scheme" content="light dark">
+
+<script>try{var t=localStorage.getItem('tw:theme');if(t==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+
+<link rel="stylesheet" href="assets/style.css?v=2">
+
+<link rel="stylesheet" href="assets/ui-2026.css">
+
+<title>GIF 转 MP4 / WebM — 把 GIF 动图录成</title>
+
+<meta name="description" content="把 GIF 动图录成 MP4 或 WebM 视频，保留每帧时长，不需要上传也不需要下载编码引擎。文件内容在浏览器本地处理，无需上传或注册；可用格式和大小受浏览器与设备内存限制，部分工具所需引擎已内置。">
+
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+
+<link rel="canonical" href="https://star-toolbox.local/media/gif-to-video/">
+
+<meta property="og:type" content="website">
+
+<meta property="og:title" content="GIF 转 MP4 / WebM — 把 GIF 动图录成">
+
+<meta property="og:description" content="把 GIF 动图录成 MP4 或 WebM 视频，保留每帧时长，不需要上传也不需要下载编码引擎。文件内容在浏览器本地处理，无需上传或注册；可用格式和大小受浏览器与设备内存限制，部分工具所需引擎已内置。">
+
+<meta property="og:url" content="https://star-toolbox.local/media/gif-to-video/">
+
+<meta property="og:site_name" content="Star工具箱">
+
+<meta property="og:image" content="assets/og.png">
+
+<meta property="og:image:width" content="1200">
+
+<meta property="og:image:height" content="630">
+
+<meta property="og:image:alt" content="Star工具箱 — 文件内容在浏览器本地处理">
+
+<meta property="og:locale" content="zh_CN">
+
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="twitter:title" content="GIF 转 MP4 / WebM — 把 GIF 动图录成">
+
+<meta name="twitter:description" content="把 GIF 动图录成 MP4 或 WebM 视频，保留每帧时长，不需要上传也不需要下载编码引擎。文件内容在浏览器本地处理，无需上传或注册；可用格式和大小受浏览器与设备内存限制，部分工具所需引擎已内置。">
+
+<meta name="twitter:image" content="assets/og.png">
+
+<meta name="twitter:url" content="https://star-toolbox.local/media/gif-to-video/">
+
+<meta name="twitter:image:alt" content="Star工具箱 — 文件内容在浏览器本地处理">
+
+
+
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+
+
+<script type="application/ld+json" id="page-schema">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://star-toolbox.local/#website","name":"Star工具箱","url":"https://star-toolbox.local/","inLanguage":"zh-CN"},{"@type":"WebPage","@id":"https://star-toolbox.local/media/gif-to-video/#webpage","url":"https://star-toolbox.local/media/gif-to-video/","name":"GIF 转 MP4 / WebM — 把 GIF 动图录成","description":"把 GIF 动图录成 MP4 或 WebM 视频，保留每帧时长，不需要上传也不需要下载编码引擎。文件内容在浏览器本地处理，无需上传或注册；可用格式和大小受浏览器与设备内存限制，部分工具所需引擎已内置。","inLanguage":"zh-CN","isPartOf":{"@id":"https://star-toolbox.local/#website"},"dateModified":"2026-10-30"},{"@type":"SoftwareApplication","@id":"https://star-toolbox.local/media/gif-to-video/#tool","name":"GIF 转 MP4 / WebM","url":"https://star-toolbox.local/media/gif-to-video/","description":"把 GIF 动图录成 MP4 或 WebM 视频，保留每帧时长，不需要上传也不需要下载编码引擎。文件内容在浏览器本地处理，无需上传或注册；可用格式和大小受浏览器与设备内存限制，部分工具所需引擎已内置。","applicationCategory":"UtilitiesApplication","applicationSubCategory":"音视频","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"zh-CN","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"dateModified":"2026-10-30"},{"@type":"HowTo","name":"如何使用GIF 转 MP4 / WebM","description":"GIF 转 MP4 / WebM 用浏览器自带的录制接口把动图逐帧重绘成视频，保留每帧显示时长，不需要上传到服务器，也不需要下载几十 MB 的编码引擎。浏览器不支持 MP4 编码时会自动改用 WebM。","step":[{"@type":"HowToStep","position":1,"name":"第 1 步","text":"拖入一个 .gif 动图，记下提示里的原时长"},{"@type":"HowToStep","position":2,"name":"第 2 步","text":"选择最短帧间隔（默认 40 ms）和背景色"},{"@type":"HowToStep","position":3,"name":"第 3 步","text":"点「开始录制」，保持页面在前台，等待约一个动图时长"},{"@type":"HowToStep","position":4,"name":"第 4 步","text":"录制完成下载 MP4 或 WebM 文件"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://star-toolbox.local/"},{"@type":"ListItem","position":2,"name":"音视频","item":"https://star-toolbox.local/media/"},{"@type":"ListItem","position":3,"name":"GIF 转 MP4 / WebM","item":"https://star-toolbox.local/media/gif-to-video/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"为什么导出的是 WebM 不是 MP4？","acceptedAnswer":{"@type":"Answer","text":"取决于浏览器是否支持 H.264 的 MediaRecorder 编码。Chrome / Edge 新版本通常支持 MP4，不支持时页面会自动回退到 WebM，结果区会写明实际格式。"}},{"@type":"Question","name":"为什么要等那么久？","acceptedAnswer":{"@type":"Answer","text":"因为用的是实时录制，不是离线转码，每一帧都要按原来的显示时长真实等待。想更快可以选更大的「最短帧间隔」，但会轻微改变播放速度。"}},{"@type":"Question","name":"录出来有丢帧吗？","acceptedAnswer":{"@type":"Answer","text":"帧间隔特别短（低于 20 ms）时浏览器可能合并帧。默认 40 ms 是兼顾流畅与稳定的值，卡顿设备可以选 80 ms。"}},{"@type":"Question","name":"这个和「视频转 GIF」是反过来的吗？","acceptedAnswer":{"@type":"Answer","text":"方向相反但原理不同。「视频转 GIF」把视频帧编码成 GIF；这里把 GIF 帧录成视频。两者都在浏览器本地完成。"}}]}]}</script></head>
+
+<body>
+
+<!-- 静态预渲染 · 75 个工具 · 生成于 2026-10-29 -->
+
+<a class="skip" href="#app">跳到主内容</a>
+
+
+
+<header class="hdr">
+
+  <div class="wrap hdr-in">
+
+    <a class="brand" href="">
+
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 100 100" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M3 21V6.2A3.2 3.2 0 0 1 6.2 3H21"/><path d="M79 3h14.8A3.2 3.2 0 0 1 97 6.2V21"/><path d="M97 79v14.8a3.2 3.2 0 0 1-3.2 3.2H79"/><path d="M21 97H6.2A3.2 3.2 0 0 1 3 93.8V79"/><circle cx="50" cy="50" r="24.6" stroke-dasharray="32.8 5.8" stroke-dashoffset="-2.9"/><circle cx="50" cy="50" r="18.4" fill="currentColor" stroke="none"/><path d="M50 3.2v20M50 76.8v20M3.2 50h20M76.8 50h20"/></svg></span>
+
+      <span class="brand-txt">Star工具箱</span>
+
+    </a>
+
+
+
+    <nav class="nav" id="nav" aria-label="分类导航"></nav>
+
+
+
+    <div class="hdr-act">
+
+      <button class="icon-btn" id="searchBtn" title="搜索工具 ( / )" aria-label="搜索工具">
+
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+
+      </button>
+
+      <button class="icon-btn" id="themeBtn" title="切换主题" aria-label="切换主题">
+
+        <svg class="i-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.1 5.1l1.4 1.4M17.5 17.5l1.4 1.4M18.9 5.1l-1.4 1.4M6.5 17.5l-1.4 1.4"/></svg>
+
+        <svg class="i-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+
+      </button>
+
+    </div>
+
+  </div>
+
+</header>
+
+
+
+<main id="app" tabindex="-1" data-view="tool"><div class="wrap tool"><div class="crumb"><a href="">首页</a><span>/</span><a href="media/">音视频</a><span>/</span>GIF 转 MP4 / WebM<span class="crumb-badge" title="所选文件由浏览器本地处理；部分工具会内置第三方引擎">本地处理 · 文件不上传</span></div><div class="tool-hd"><span class="card-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.2"></rect><path d="m15.5 10.5 6-3v9l-6-3z"></path></svg></span><div><h1>GIF 转 MP4 / WebM</h1><p>把 GIF 动图录成 MP4 或 WebM 视频，保留每帧时长，不需要上传也不需要下载编码引擎</p></div></div><div><div class="panel tool-workspace"><div class="workspace-run-region"><section class="upload-workspace" aria-label="输入文件"><div class="workspace-heading"><strong>01 / 输入文件</strong><span class="workspace-pill" aria-live="polite">尚未选择</span></div><div class="dz" role="button" tabindex="0"><div class="dz-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7 9m5-5 5 5"></path><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path></svg></div><div class="dz-t">把 GIF 动图拖到这里</div><div class="dz-s">需要 Chrome 108+ / Safari 17+ 的逐帧解码能力</div></div><div class="reject-tip"></div><div class="upload-summary">选择后显示文件名、类型和体积；非图片文件仅展示文件信息。</div><div class="files"></div></section><div class="workspace-options"><div class="workspace-heading"><strong>02 / 处理设置</strong><span class="workspace-pill">原文件不覆盖</span></div><div class="opts"><div class="opt"><label>最短帧间隔</label><select><option value="20">20 ms（更贴原速）</option><option value="40">40 ms（推荐）</option><option value="80">80 ms（更稳）</option></select><div class="hint">浏览器录制是实时的，过短的帧间隔容易丢帧</div></div><div class="opt"><label>背景</label><select><option value="white">白色</option><option value="black">黑色</option></select></div></div></div><div class="workspace-stage"><div style="margin-top: 12px;"><div class="hint" role="status" aria-live="polite" style="margin-top: 8px;">先拖入一个 GIF 动图</div></div></div><div class="btn-row workspace-actions primary-actions" data-primary-actions=""><button class="btn btn-lg">开始录制</button></div><div class="hint" style="margin-top: 10px;">用浏览器自带的录制接口逐帧重绘，录制耗时约等于动图时长，期间请保持页面在前台。浏览器不支持 MP4 编码时会自动导出 WebM。</div><div class="prog"><div class="prog-top"><span>处理中…</span><b>0%</b><button class="btn btn-sm btn-ghost" type="button">取消处理</button></div><div class="prog-track" role="progressbar" aria-label="处理进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="prog-fill"></div></div></div><div class="errbox"></div><div class="result workspace-results" aria-label="输出文件与下载" aria-live="polite"><div class="result-hd">✓ 处理完成</div><div class="result-sum"></div><p class="workspace-footnote">图片显示缩略图；其他格式仅显示输出名称、格式和体积，内容请下载后查看。</p><div class="result-list"></div></div></div></div></div><section class="doc"><h2 id="what">这个工具做什么</h2><p>GIF 转 MP4 / WebM 用浏览器自带的录制接口把动图逐帧重绘成视频，保留每帧显示时长，不需要上传到服务器，也不需要下载几十 MB 的编码引擎。浏览器不支持 MP4 编码时会自动改用 WebM。</p><h2 id="formats">输入输出与限制</h2><p>输入：单个 .gif；输出：MP4 或 WebM（取决于浏览器支持的录制格式）。</p><p>录制是实时的：逐帧重绘并按原帧间隔等待，总耗时约等于动图时长，期间请保持页面在前台。</p><p>输出宽高会取偶数值，部分编码器要求偶数边长。</p><p>没有使用 ffmpeg.wasm，因此不会下载额外编码引擎；但也意味着无法精确控制码率与逐帧时间戳。</p><h2 id="how">怎么用</h2><ol><li>拖入一个 .gif 动图，记下提示里的原时长</li><li>选择最短帧间隔（默认 40 ms）和背景色</li><li>点「开始录制」，保持页面在前台，等待约一个动图时长</li><li>录制完成下载 MP4 或 WebM 文件</li></ol><h2 id="scenarios">适用场景</h2><ul><li>网页里 GIF 体积太大，换成 MP4 省流量</li><li>要把表情包发到只收视频的平台</li><li>动图要放进 PPT 或剪辑软件，需要视频格式</li><li>给动图配一段固定背景色再转视频</li></ul><h2 id="faq">常见问题</h2><div><details><summary>为什么导出的是 WebM 不是 MP4？</summary><p>取决于浏览器是否支持 H.264 的 MediaRecorder 编码。Chrome / Edge 新版本通常支持 MP4，不支持时页面会自动回退到 WebM，结果区会写明实际格式。</p></details><details><summary>为什么要等那么久？</summary><p>因为用的是实时录制，不是离线转码，每一帧都要按原来的显示时长真实等待。想更快可以选更大的「最短帧间隔」，但会轻微改变播放速度。</p></details><details><summary>录出来有丢帧吗？</summary><p>帧间隔特别短（低于 20 ms）时浏览器可能合并帧。默认 40 ms 是兼顾流畅与稳定的值，卡顿设备可以选 80 ms。</p></details><details><summary>这个和「视频转 GIF」是反过来的吗？</summary><p>方向相反但原理不同。「视频转 GIF」把视频帧编码成 GIF；这里把 GIF 帧录成视频。两者都在浏览器本地完成。</p></details></div></section><div style="margin-top: 24px;"><div class="sec-hd"><h2 style="font-size: 15px;">相关工具</h2></div><div class="grid grid-3"><a class="card" href="media/audio-convert/"><span class="card-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4M8 7v10M12 4.5v15M16 7.5v9M20 10v4"></path></svg></span><span class="card-t">音频格式转换</span><span class="card-d">MP3 / WAV / M4A / OGG / FLAC 互转，可选比特率与采样率</span></a><a class="card" href="media/video-to-audio/"><span class="card-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.2"></rect><path d="m15.5 10.5 6-3v9l-6-3z"></path></svg></span><span class="card-t">视频提取音频</span><span class="card-d">从 MP4 / WebM / MOV 里把音轨抽出来，导出 MP3 或 WAV</span></a><a class="card" href="media/video-to-gif/"><span class="card-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.6" y="5" width="18.8" height="14" rx="2.4"></rect><path d="M10 10.4H8.4a1.9 1.9 0 0 0 0 3.8H10v-1.7"></path><path d="M12.4 10.4v3.8"></path><path d="M18.4 10.4H16v3.8h2.4v-1.9H17"></path></svg></span><span class="card-t">视频转 GIF</span><span class="card-d">截取片段生成动图，帧率、宽度、起止时间可调，纯本地编码</span></a></div></div><nav class="tool-pn" aria-label="同类工具切换"><a class="pn prev" href="media/gif-text/"><span>← 上一个</span><b>GIF 加文字</b></a><a class="pn next" href="media/audio-convert/"><span>下一个 →</span><b>音频格式转换</b></a></nav></div></main>
+
+
+
+<footer class="ftr">
+
+  <div class="wrap ftr-in">
+
+    <div class="ftr-col">
+
+      <div class="brand brand-sm">
+
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 100 100" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M3 21V6.2A3.2 3.2 0 0 1 6.2 3H21"/><path d="M79 3h14.8A3.2 3.2 0 0 1 97 6.2V21"/><path d="M97 79v14.8a3.2 3.2 0 0 1-3.2 3.2H79"/><path d="M21 97H6.2A3.2 3.2 0 0 1 3 93.8V79"/><circle cx="50" cy="50" r="24.6" stroke-dasharray="32.8 5.8" stroke-dashoffset="-2.9"/><circle cx="50" cy="50" r="18.4" fill="currentColor" stroke="none"/><path d="M50 3.2v20M50 76.8v20M3.2 50h20M76.8 50h20"/></svg></span>
+
+        <span class="brand-txt">Star工具箱</span>
+
+      </div>
+
+      <p class="ftr-note">文件内容在浏览器本地处理，本站不将所选文件上传到处理服务器。<br>所需处理引擎已内置，全部功能离线可用；缓存、站点存储和已下载文件由浏览器管理，关闭标签页不代表自动清除。</p>
+
+    </div>
+
+    <div class="ftr-col">
+
+      <h4>分类</h4>
+
+      <div id="ftrNav" class="ftr-links"></div>
+
+    </div>
+
+    <div class="ftr-col">
+
+      <h4>关于</h4>
+
+      <div class="ftr-links">
+
+        <a href="about/" data-link="about">隐私与技术说明</a>
+
+        <a href="about/#how" data-link="about-how">如何核验网络请求</a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="wrap ftr-bottom">
+
+    <span>© <span id="year"></span> Star工具箱 · 无需注册，永远免费</span>
+
+    <span class="ftr-badge">文件内容本地处理</span>
+
+  </div>
+
+</footer>
+
+
+
+<div class="toast-wrap" id="toastWrap" role="status" aria-live="polite"></div>
+
+
+
+<div class="modal" id="modal" hidden>
+
+  <div class="modal-bd" data-close></div>
+
+  <div class="modal-box" role="dialog" aria-modal="true" aria-label="搜索工具">
+
+    <div class="modal-search">
+
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+
+      <input id="searchInput" type="search" placeholder="搜索工具，例如 png、pdf、json…" autocomplete="off" spellcheck="false">
+
+      <kbd>ESC</kbd>
+
+    </div>
+
+    <div class="modal-list" id="searchList"></div>
+
+  </div>
+
+</div>
+
+
+
+<script>window.__STATIC__=true;</script>
+
+<script src="assets/analytics.js" defer></script>
+
+<script src="assets/app.js?v=2" defer></script>
+
+<script src="assets/ui-2026.js?v=2" defer></script>
+
+
+
+
+
+<script>
+
+if ('serviceWorker' in navigator) {
+
+  addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+
+}
+
+</script>
+
+</body>
+
+</html>
+

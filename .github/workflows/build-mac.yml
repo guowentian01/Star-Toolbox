@@ -42,8 +42,37 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      # 内置影视短剧：MyDouyin (Apache-2.0) macOS arm64 官方构建。
+      # 37MB 二进制不入仓库，构建时按固定版本 + SHA256 下载，避免大包上传。
+      - name: Fetch MyDouyin.app (macOS arm64, pinned)
+        run: |
+          set -euo pipefail
+          VERSION=0.2.97
+          SHA=a4fbec517dacd4e55f756a98fe20f71b5abcf544ca0801130afb910c8b6d88bb
+          URL="https://github.com/margbug01/MyDouyin/releases/download/v${VERSION}/mydouyin-${VERSION}-darwin-arm64.tar.gz"
+          mkdir -p resources/helpers/mydouyin
+          curl -fL --retry 5 --retry-delay 3 --retry-all-errors -o /tmp/mydouyin.tar.gz "$URL"
+          echo "${SHA}  /tmp/mydouyin.tar.gz" | shasum -a 256 -c -
+          tar -xzf /tmp/mydouyin.tar.gz -C resources/helpers/mydouyin
+          chmod +x resources/helpers/mydouyin/MyDouyin.app/Contents/MacOS/MyDouyin
+          cp licenses/MyDouyin-Apache-2.0.txt resources/helpers/mydouyin/LICENSE-MyDouyin.txt
+          du -sh resources/helpers
+          ls -la resources/helpers/mydouyin
+
       - name: Build macOS arm64 dmg
         run: npm run dist:mac
+
+      - name: Verify bundled resources
+        run: |
+          set -euo pipefail
+          APP=$(find release -maxdepth 2 -name "*.app" -type d | head -1)
+          echo "app = $APP"
+          test -f "$APP/Contents/Resources/offline-tools/index.html" \
+            || { echo "::error::离线工具箱未打进 app"; exit 1; }
+          test -x "$APP/Contents/Resources/helpers/mydouyin/MyDouyin.app/Contents/MacOS/MyDouyin" \
+            || { echo "::error::MyDouyin 未打进 app 或不可执行"; exit 1; }
+          codesign -dv --verbose=2 "$APP/Contents/Resources/helpers/mydouyin/MyDouyin.app/Contents/MacOS/MyDouyin" 2>&1 || true
+          du -sh "$APP/Contents/Resources/offline-tools" "$APP/Contents/Resources/helpers"
 
       - name: List artifacts
         run: ls -la release/

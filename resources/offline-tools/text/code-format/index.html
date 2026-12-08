@@ -1,0 +1,103 @@
+<!doctype html>
+
+<html lang="zh-CN">
+
+<head>
+<base href="../../"><meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<meta name="renderer" content="webkit">
+
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+<meta name="applicable-device" content="pc,mobile">
+
+<meta name="author" content="Star工具箱">
+
+<link rel="manifest" href="https://star-toolbox.local/manifest.webmanifest">
+
+<meta name="theme-color" content="#b64f30" media="(prefers-color-scheme:light)">
+
+<meta name="theme-color" content="#20251f" media="(prefers-color-scheme:dark)">
+
+<meta name="color-scheme" content="light dark">
+
+<script>try{var t=localStorage.getItem('tw:theme');if(t==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+
+<link rel="stylesheet" href="assets/style.css?v=2">
+
+<link rel="stylesheet" href="assets/ui-2026.css">
+
+<title>JSON/HTML/CSS 格式化与压缩 — 输出可编辑 | 本地处理</title>
+
+<meta name="description" content="格式化或压缩 JSON、HTML、CSS 源码，保留 JSON 大整数和重复键，输出可编辑并下载；暂不处理 JavaScript。文件内容在浏览器本地处理，无需上传或注册；可用格式和大小受浏览器与设备内存限制，部分工具所需引擎已内置。">
+
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+
+<link rel="canonical" href="https://star-toolbox.local/text/code-format/">
+
+<meta property="og:type" content="website">
+
+<meta property="og:title" content="JSON/HTML/CSS 格式化与压缩 — 输出可编辑 | 本地处理">
+
+<meta property="og:description" content="格式化或压缩 JSON、HTML、CSS 源码，保留 JSON 大整数和重复键，输出可编辑并下载；暂不处理 JavaScript。文件内容在浏览器本地处理，无需上传或注册；可用格式和大小受浏览器与设备内存限制，部分工具所需引擎已内置。">
+
+<meta property="og:url" content="https://star-toolbox.local/text/code-format/">
+
+<meta property="og:site_name" content="Star工具箱">
+
+<meta property="og:image" content="assets/og.png">
+
+<meta property="og:image:width" content="1200">
+
+<meta property="og:image:height" content="630">
+
+<meta property="og:image:alt" content="Star工具箱 — 文件内容在浏览器本地处理">
+
+<meta property="og:locale" content="zh_CN">
+
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="twitter:title" content="JSON/HTML/CSS 格式化与压缩 — 输出可编辑 | 本地处理">
+
+<meta name="twitter:description" content="格式化或压缩 JSON、HTML、CSS 源码，保留 JSON 大整数和重复键，输出可编辑并下载；暂不处理 JavaScript。文件内容在浏览器本地处理，无需上传或注册；可用格式和大小受浏览器与设备内存限制，部分工具所需引擎已内置。">
+
+<meta name="twitter:image" content="assets/og.png">
+
+<meta name="twitter:url" content="https://star-toolbox.local/text/code-format/">
+
+<meta name="twitter:image:alt" content="Star工具箱 — 文件内容在浏览器本地处理">
+
+
+
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+
+
+<script src="assets/vendor/pdf.min.js" async=""></script><script type="application/ld+json" id="page-schema">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://star-toolbox.local/#website","name":"Star工具箱","url":"https://star-toolbox.local/","inLanguage":"zh-CN"},{"@type":"WebPage","@id":"https://star-toolbox.local/text/code-format/#webpage","url":"https://star-toolbox.local/text/code-format/","name":"JSON/HTML/CSS 格式化与压缩 — 输出可编辑 | 本地处理","description":"格式化或压缩 JSON、HTML、CSS 源码，保留 JSON 大整数和重复键，输出可编辑并下载；暂不处理 JavaScript。文件内容在浏览器本地处理，无需上传或注册；可用格式和大小受浏览器与设备内存限制，部分工具所需引擎已内置。","inLanguage":"zh-CN","isPartOf":{"@id":"https://star-toolbox.local/#website"},"dateModified":"2026-10-30"},{"@type":"SoftwareApplication","@id":"https://star-toolbox.local/text/code-format/#tool","name":"代码格式化 / 压缩","url":"https://star-toolbox.local/text/code-format/","description":"格式化或压缩 JSON、HTML、CSS 源码，保留 JSON 大整数和重复键，输出可编辑并下载；暂不处理 JavaScript。文件内容在浏览器本地处理，无需上传或注册；可用格式和大小受浏览器与设备内存限制，部分工具所需引擎已内置。","applicationCategory":"UtilitiesApplication","applicationSubCategory":"文本与数据","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"zh-CN","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"dateModified":"2026-10-30"},{"@type":"HowTo","name":"如何使用代码格式化 / 压缩","description":"这个页面提供代码格式化 / 压缩：格式化或压缩 JSON、HTML、CSS 源码，保留 JSON 大整数和重复键，输出可编辑并下载；暂不处理 JavaScript。文件内容在浏览器内处理，本站不将所选文件上传到处理服务器。所需处理引擎已内置；可用文件大小和处理能力受浏览器、设备内存及文件格式限制。","step":[{"@type":"HowToStep","position":1,"name":"第 1 步","text":"粘贴源码并选择 JSON、HTML 或 CSS"},{"@type":"HowToStep","position":2,"name":"第 2 步","text":"选择格式化或压缩，查看状态和可编辑输出"},{"@type":"HowToStep","position":3,"name":"第 3 步","text":"手工修改输出后复制或下载；需要重算时点击重新生成"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://star-toolbox.local/"},{"@type":"ListItem","position":2,"name":"文本与数据","item":"https://star-toolbox.local/text/"},{"@type":"ListItem","position":3,"name":"代码格式化 / 压缩","item":"https://star-toolbox.local/text/code-format/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"支持 JavaScript 格式化吗？","acceptedAnswer":{"@type":"Answer","text":"当前不支持。dist 中没有 Prettier 或 Terser，工具会明确提示，不使用脆弱的正则改写 JavaScript。"}},{"@type":"Question","name":"HTML 和 CSS 是完整编译器吗？","acceptedAnswer":{"@type":"Answer","text":"不是。它们使用浏览器本地的保守扫描器，适合常规源码格式整理；复杂模板、无效语法和依赖预处理器的代码请先在项目工具链中验证。"}}]}]}</script></head>
+
+<body>
+
+<a class="skip" href="#app">跳到主内容</a>
+
+<header class="hdr"><div class="wrap hdr-in"><a class="brand" href=""><span class="brand-mark" aria-hidden="true">●</span><span class="brand-txt">Star工具箱</span></a><nav class="nav" id="nav" aria-label="分类导航"></nav><div class="hdr-act"><button class="icon-btn" id="searchBtn" title="搜索工具" aria-label="搜索工具">⌕</button><button class="icon-btn" id="themeBtn" title="切换主题" aria-label="切换主题">◐</button></div></div></header>
+
+<main id="app" tabindex="-1" data-view="tool"><div class="wrap tool"><div class="crumb"><a href="">首页</a><span>/</span><a href="text/">文本与数据</a><span>/</span>代码格式化 / 压缩<span class="crumb-badge" title="所选文件由浏览器本地处理；部分工具会内置第三方引擎">本地处理 · 文件不上传</span></div><div class="tool-hd"><span class="card-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 3.5c-2.2 0-3.2 1-3.2 3v1.6c0 2-1 3-2.3 3 1.3 0 2.3 1 2.3 3V16c0 2 1 3 3.2 3"></path><path d="M15.5 3.5c2.2 0 3.2 1 3.2 3v1.6c0 2 1 3 2.3 3-1.3 0-2.3 1-2.3 3V16c0 2-1 3-3.2 3"></path></svg></span><div><h1>代码格式化 / 压缩</h1><p>格式化或压缩 JSON、HTML、CSS 源码，保留 JSON 大整数和重复键，输出可编辑并下载；暂不处理 JavaScript</p></div></div><div><div class="panel tool-workspace"><div class="workspace-run-region"><div class="opts"><div class="opt"><label for="local-tool-dq6j7qs">语言</label><select id="local-tool-dq6j7qs"><option value="json">JSON</option><option value="html">HTML</option><option value="css">CSS</option><option value="js">JavaScript（暂不支持）</option></select></div><div class="opt"><label for="local-tool-qxjero6">模式</label><select id="local-tool-qxjero6"><option value="format">格式化</option><option value="minify">压缩</option></select></div></div><div class="split"><div class="editor"><div class="editor-hd"><span>输入源码</span><div style="margin-left: auto; display: flex; gap: 5px;"><button class="btn btn-sm btn-ghost" type="button">示例</button></div></div><textarea placeholder="粘贴 JSON、HTML 或 CSS…" rows="14" spellcheck="false" aria-label="输入源码"></textarea><div class="editor-ft"><span>59 字符</span></div></div><div class="editor"><div class="editor-hd"><span>输出结果（可编辑）</span><div style="margin-left: auto; display: flex; gap: 5px;"><button class="btn btn-sm btn-ghost" type="button">复制输出</button></div></div><textarea placeholder="结果会实时出现在这里" rows="14" spellcheck="false" aria-label="输出结果（可编辑）"></textarea><div class="editor-ft"><span>75 字符</span></div></div></div><div class="hint" role="status" style="margin-top: 8px;">JSON · 格式化 · 67 → 83 字节</div><div class="note" style="margin-top: 12px;">JSON：严格校验，保留大整数、重复键和数值原文；不支持 JSON5。</div><div class="btn-row workspace-actions primary-actions" data-primary-actions=""><button class="btn btn-sm" type="button">下载文件</button><button class="btn btn-sm btn-ghost" type="button">重新生成（替换手工输出）</button><button class="btn btn-sm btn-ghost" type="button" hidden="" disabled="">保留手工输出</button></div></div></div></div><section class="doc"><h2 id="what">这个工具做什么</h2><p>这个页面提供代码格式化 / 压缩：格式化或压缩 JSON、HTML、CSS 源码，保留 JSON 大整数和重复键，输出可编辑并下载；暂不处理 JavaScript。文件内容在浏览器内处理，本站不将所选文件上传到处理服务器。所需处理引擎已内置；可用文件大小和处理能力受浏览器、设备内存及文件格式限制。</p><h2 id="formats">输入输出与限制</h2><p>输入与输出均为所选语言的源码文本，不执行 HTML 或 JavaScript。JSON 使用严格校验，保留数值原文、大整数和重复键；不支持 JSON5。HTML/CSS 采用保守空白整理，不是完整编译器，不支持复杂模板或 Sass/Less。</p><p>自动生成时遇到语法错误会清空输出并禁用下载；JavaScript 显示不支持提示。手工编辑输出后，输入或参数变化不会直接覆盖它，需明确选择重新生成后再校验。下载内容以当前可编辑输出为准，建议在项目中继续核验。</p><h2 id="how">怎么用</h2><ol><li>粘贴源码并选择 JSON、HTML 或 CSS</li><li>选择格式化或压缩，查看状态和可编辑输出</li><li>手工修改输出后复制或下载；需要重算时点击重新生成</li></ol><h2 id="bench">处理说明</h2><p class="bench">核验时应检查源码内容、状态提示与实际下载文本，复杂 HTML/CSS 还需在原项目中检查渲染；字符数减少不代表语义优化或运行更快。</p><h2 id="faq">常见问题</h2><div><details><summary>支持 JavaScript 格式化吗？</summary><p>当前不支持。dist 中没有 Prettier 或 Terser，工具会明确提示，不使用脆弱的正则改写 JavaScript。</p></details><details><summary>HTML 和 CSS 是完整编译器吗？</summary><p>不是。它们使用浏览器本地的保守扫描器，适合常规源码格式整理；复杂模板、无效语法和依赖预处理器的代码请先在项目工具链中验证。</p></details></div></section><div style="margin-top: 24px;"><div class="sec-hd"><h2 style="font-size: 15px;">相关工具</h2></div><div class="grid grid-3"><a class="card" href="text/json-format/"><span class="card-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 3.5c-2.2 0-3.2 1-3.2 3v1.6c0 2-1 3-2.3 3 1.3 0 2.3 1 2.3 3V16c0 2 1 3 3.2 3"></path><path d="M15.5 3.5c2.2 0 3.2 1 3.2 3v1.6c0 2 1 3 2.3 3-1.3 0-2.3 1-2.3 3V16c0 2-1 3-3.2 3"></path></svg></span><span class="card-t">JSON 格式化 / 校验</span><span class="card-d">美化、压缩、语法校验，出错精确到行列，支持键名排序</span></a><a class="card" href="text/diff/"><span class="card-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7.2" height="16" rx="1.6"></rect><rect x="13.8" y="4" width="7.2" height="16" rx="1.6"></rect><path d="M5.6 9h2.2M5.6 13h2.2M16.4 9h2.2"></path></svg></span><span class="card-t">文本对比</span><span class="card-d">逐行高亮差异，忽略空白与大小写可选，看配置改了什么一眼就懂</span></a><a class="card" href="text/json-csv/"><span class="card-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 9.5h18M3 14.5h18M9 4v16M15 4v16"></path></svg></span><span class="card-t">JSON ↔ CSV 互转</span><span class="card-d">表格数据双向转换，自动合并表头，支持逗号/分号/制表符</span></a></div></div><nav class="tool-pn" aria-label="同类工具切换"><a class="pn prev" href="text/json-format/"><span>← 上一个</span><b>JSON 格式化 / 校验</b></a><a class="pn next" href="text/json-csv/"><span>下一个 →</span><b>JSON ↔ CSV 互转</b></a></nav></div></main>
+
+<footer class="ftr"><div class="wrap ftr-in"><div class="ftr-col"><div class="brand brand-sm"><span class="brand-mark" aria-hidden="true">●</span><span class="brand-txt">Star工具箱</span></div><p class="ftr-note">文件内容在浏览器本地处理，本站不将所选文件上传到处理服务器。<br>所需处理引擎已内置，全部功能离线可用；缓存、站点存储和已下载文件由浏览器管理，关闭标签页不代表自动清除。</p></div><div class="ftr-col"><h4>分类</h4><div id="ftrNav" class="ftr-links"></div></div><div class="ftr-col"><h4>关于</h4><div class="ftr-links"><a href="about/" data-link="about">隐私与技术说明</a><a href="about/#how" data-link="about-how">如何核验网络请求</a></div></div></div><div class="wrap ftr-bottom"><span>© <span id="year"></span> Star工具箱</span><span class="ftr-badge">本地处理</span></div></footer>
+
+<div class="toast-wrap" id="toastWrap" role="status" aria-live="polite"></div><div class="modal" id="modal" hidden><div class="modal-bd" data-close></div><div class="modal-box" role="dialog" aria-modal="true" aria-label="搜索工具"><div class="modal-search"><input id="searchInput" type="search" placeholder="搜索工具" autocomplete="off"><kbd>ESC</kbd></div><div class="modal-list" id="searchList"></div></div></div>
+
+<script>window.__STATIC__=true;</script><script src="assets/analytics.js" defer></script>
+
+<script src="assets/app.js?v=2" defer></script>
+
+<script src="assets/ui-2026.js?v=2" defer></script>
+
+</body></html>
+

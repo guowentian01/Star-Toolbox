@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="离线工具箱">
+  <defs>
+    <linearGradient id="tb-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7ae3a6"/>
+      <stop offset=".5" stop-color="#43ad72"/>
+      <stop offset="1" stop-color="#22774d"/>
+    </linearGradient>
+    <linearGradient id="tb-tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e2f6ea"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="8" y="8" width="240" height="240" rx="60" fill="url(#tb-bg)"/>
+  <path d="M68 8h120a60 60 0 0 1 60 60v16H8V68A60 60 0 0 1 68 8Z" fill="#ffffff" opacity="0.14"/>
+
+  <!-- 2x2 工具格 -->
+  <rect x="56" y="56" width="64" height="64" rx="17" fill="url(#tb-tile)"/>
+  <rect x="136" y="56" width="64" height="64" rx="17" fill="url(#tb-tile)" opacity="0.78"/>
+  <rect x="56" y="136" width="64" height="64" rx="17" fill="url(#tb-tile)" opacity="0.78"/>
+  <rect x="136" y="136" width="64" height="64" rx="17" fill="url(#tb-tile)"/>
+</svg>

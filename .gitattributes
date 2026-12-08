@@ -1,0 +1,4 @@
+# 内置第三方程序按二进制处理：任何换行符转换都会破坏 _CodeSignature 的哈希，
+# 导致 macOS 判定签名无效。离线站点同理（保留原始字节）。
+resources/helpers/** -text
+resources/offline-tools/** -text

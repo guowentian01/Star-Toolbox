@@ -1,0 +1,245 @@
+<!doctype html>
+
+<html lang="zh-CN">
+
+<head>
+<base href="../../"><meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<meta name="renderer" content="webkit">
+
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+<meta name="applicable-device" content="pc,mobile">
+
+<meta name="author" content="Star工具箱">
+
+<link rel="manifest" href="https://star-toolbox.local/manifest.webmanifest">
+
+<meta name="theme-color" content="#b64f30" media="(prefers-color-scheme:light)">
+
+<meta name="theme-color" content="#20251f" media="(prefers-color-scheme:dark)">
+
+<meta name="color-scheme" content="light dark">
+
+<script>try{var t=localStorage.getItem('tw:theme');if(t==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+
+<link rel="stylesheet" href="assets/style.css?v=2">
+
+<link rel="stylesheet" href="assets/ui-2026.css">
+
+<title>视频截帧 — 把视频拖到某一秒导出一张高清截图</title>
+
+<meta name="description" content="把视频拖到某一秒导出一张高清截图，也能按间隔批量截取整段。文件内容在浏览器本地处理，无需上传或注册；可用格式和大小受浏览器与设备内存限制，部分工具所需引擎已内置。">
+
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+
+<link rel="canonical" href="https://star-toolbox.local/media/video-frame/">
+
+<meta property="og:type" content="website">
+
+<meta property="og:title" content="视频截帧 — 把视频拖到某一秒导出一张高清截图">
+
+<meta property="og:description" content="把视频拖到某一秒导出一张高清截图，也能按间隔批量截取整段。文件内容在浏览器本地处理，无需上传或注册；可用格式和大小受浏览器与设备内存限制，部分工具所需引擎已内置。">
+
+<meta property="og:url" content="https://star-toolbox.local/media/video-frame/">
+
+<meta property="og:site_name" content="Star工具箱">
+
+<meta property="og:image" content="assets/og.png">
+
+<meta property="og:image:width" content="1200">
+
+<meta property="og:image:height" content="630">
+
+<meta property="og:image:alt" content="Star工具箱 — 文件内容在浏览器本地处理">
+
+<meta property="og:locale" content="zh_CN">
+
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="twitter:title" content="视频截帧 — 把视频拖到某一秒导出一张高清截图">
+
+<meta name="twitter:description" content="把视频拖到某一秒导出一张高清截图，也能按间隔批量截取整段。文件内容在浏览器本地处理，无需上传或注册；可用格式和大小受浏览器与设备内存限制，部分工具所需引擎已内置。">
+
+<meta name="twitter:image" content="assets/og.png">
+
+<meta name="twitter:url" content="https://star-toolbox.local/media/video-frame/">
+
+<meta name="twitter:image:alt" content="Star工具箱 — 文件内容在浏览器本地处理">
+
+
+
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+
+
+<script type="application/ld+json" id="page-schema">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://star-toolbox.local/#website","name":"Star工具箱","url":"https://star-toolbox.local/","inLanguage":"zh-CN"},{"@type":"WebPage","@id":"https://star-toolbox.local/media/video-frame/#webpage","url":"https://star-toolbox.local/media/video-frame/","name":"视频截帧 — 把视频拖到某一秒导出一张高清截图","description":"把视频拖到某一秒导出一张高清截图，也能按间隔批量截取整段。文件内容在浏览器本地处理，无需上传或注册；可用格式和大小受浏览器与设备内存限制，部分工具所需引擎已内置。","inLanguage":"zh-CN","isPartOf":{"@id":"https://star-toolbox.local/#website"},"dateModified":"2026-10-30"},{"@type":"SoftwareApplication","@id":"https://star-toolbox.local/media/video-frame/#tool","name":"视频截帧","url":"https://star-toolbox.local/media/video-frame/","description":"把视频拖到某一秒导出一张高清截图，也能按间隔批量截取整段。文件内容在浏览器本地处理，无需上传或注册；可用格式和大小受浏览器与设备内存限制，部分工具所需引擎已内置。","applicationCategory":"UtilitiesApplication","applicationSubCategory":"音视频","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"zh-CN","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"dateModified":"2026-10-30"},{"@type":"HowTo","name":"如何使用视频截帧","description":"这个页面提供视频截帧：把视频拖到某一秒导出一张高清截图，也能按间隔批量截取整段。文件内容在浏览器内处理，本站不将所选文件上传到处理服务器。所需处理引擎已内置；可用文件大小和处理能力受浏览器、设备内存及文件格式限制。","step":[{"@type":"HowToStep","position":1,"name":"第 1 步","text":"把视频拖进来，拖时间轴定位到想要的那一帧"},{"@type":"HowToStep","position":2,"name":"第 2 步","text":"点「截取当前帧」导出 PNG 或 JPG，分辨率是原始画面"},{"@type":"HowToStep","position":3,"name":"第 3 步","text":"要批量抽帧就填间隔（比如每 1 秒一张）和最多几张"},{"@type":"HowToStep","position":4,"name":"第 4 步","text":"多张结果可以一次打包 ZIP 下载"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://star-toolbox.local/"},{"@type":"ListItem","position":2,"name":"音视频","item":"https://star-toolbox.local/media/"},{"@type":"ListItem","position":3,"name":"视频截帧","item":"https://star-toolbox.local/media/video-frame/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"截出来的图是原始分辨率吗？","acceptedAnswer":{"@type":"Answer","text":"是。直接把解码后的帧画到画布，不做缩放和二次压缩，等于拿到那一帧的完整像素。选 2 倍会放大但不会增加细节。"}},{"@type":"Question","name":"时间轴精度够吗？","acceptedAnswer":{"@type":"Answer","text":"滑条按 0.1 秒走，也可以在输入框里直接填 5.53 这样的小数。实际能定位到哪一帧取决于视频的帧率，30fps 下相邻帧差 0.033 秒。"}},{"@type":"Question","name":"批量抽帧最多几张？","acceptedAnswer":{"@type":"Answer","text":"默认上限 30 张，可以调到 300。截得越多越慢，因为每帧都要等视频 seek 完成。"}},{"@type":"Question","name":"截出来的图会不会被重新压缩？","acceptedAnswer":{"@type":"Answer","text":"不会。整条链路是「解码 → 画到 canvas → 导出」，中间没有二次编码。选 PNG 得到的是无损结果，选 JPG 只压这一次。"}},{"@type":"Question","name":"截出来的图画质和原视频一样吗？","acceptedAnswer":{"@type":"Answer","text":"一样。截帧是直接把解码后的原始像素画到画布上，不做二次压缩，等于拿到那一帧的原始分辨率。"}},{"@type":"Question","name":"能截到小数点后几秒吗？","acceptedAnswer":{"@type":"Answer","text":"能，时间轴精确到 0.1 秒，也可以直接在输入框里填 5.53 这样的值。"}},{"@type":"Question","name":"为什么有些视频打不开？","acceptedAnswer":{"@type":"Answer","text":"浏览器只能解它支持的编码。H.264 的 MP4 最稳，H.265、部分 MKV 和带 DRM 的视频会失败，先用播放器转成 MP4 再试。"}},{"@type":"Question","name":"视频会上传吗？","acceptedAnswer":{"@type":"Answer","text":"不会。视频只用浏览器的 video 元素在本地解码，文件始终在你电脑上。"}}]}]}</script></head>
+
+<body>
+
+<!-- 静态预渲染 · 75 个工具 · 生成于 2026-10-29 -->
+
+<a class="skip" href="#app">跳到主内容</a>
+
+
+
+<header class="hdr">
+
+  <div class="wrap hdr-in">
+
+    <a class="brand" href="">
+
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 100 100" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M3 21V6.2A3.2 3.2 0 0 1 6.2 3H21"/><path d="M79 3h14.8A3.2 3.2 0 0 1 97 6.2V21"/><path d="M97 79v14.8a3.2 3.2 0 0 1-3.2 3.2H79"/><path d="M21 97H6.2A3.2 3.2 0 0 1 3 93.8V79"/><circle cx="50" cy="50" r="24.6" stroke-dasharray="32.8 5.8" stroke-dashoffset="-2.9"/><circle cx="50" cy="50" r="18.4" fill="currentColor" stroke="none"/><path d="M50 3.2v20M50 76.8v20M3.2 50h20M76.8 50h20"/></svg></span>
+
+      <span class="brand-txt">Star工具箱</span>
+
+    </a>
+
+
+
+    <nav class="nav" id="nav" aria-label="分类导航"></nav>
+
+
+
+    <div class="hdr-act">
+
+      <button class="icon-btn" id="searchBtn" title="搜索工具 ( / )" aria-label="搜索工具">
+
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+
+      </button>
+
+      <button class="icon-btn" id="themeBtn" title="切换主题" aria-label="切换主题">
+
+        <svg class="i-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.1 5.1l1.4 1.4M17.5 17.5l1.4 1.4M18.9 5.1l-1.4 1.4M6.5 17.5l-1.4 1.4"/></svg>
+
+        <svg class="i-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+
+      </button>
+
+    </div>
+
+  </div>
+
+</header>
+
+
+
+<main id="app" tabindex="-1" data-view="tool"><div class="wrap tool"><div class="crumb"><a href="">首页</a><span>/</span><a href="media/">音视频</a><span>/</span>视频截帧<span class="crumb-badge" title="所选文件由浏览器本地处理；部分工具会内置第三方引擎">本地处理 · 文件不上传</span></div><div class="tool-hd"><span class="card-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.6"></rect><path d="M8.5 20.5H6a2 2 0 0 1-2-2V15"></path><path d="M14 14h7v7h-7z"></path><path d="m14 21 2.2-2.4 1.7 1.6 1.4-1.4L21 21"></path></svg></span><div><h1>视频截帧</h1><p>把视频拖到某一秒导出一张高清截图，也能按间隔批量截取整段</p></div></div><div><div class="panel tool-workspace"><div class="workspace-run-region"><section class="upload-workspace" aria-label="输入文件"><div class="workspace-heading"><strong>01 / 输入文件</strong><span class="workspace-pill" aria-live="polite">尚未选择</span></div><div class="dz" role="button" tabindex="0"><div class="dz-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7 9m5-5 5 5"></path><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path></svg></div><div class="dz-t">把视频拖到这里</div><div class="dz-s">支持 MP4 / WebM / MOV</div></div><div class="reject-tip"></div><div class="upload-summary">选择后显示文件名、类型和体积；非图片文件仅展示文件信息。</div><div class="files"></div></section><div class="workspace-options"><div class="workspace-heading"><strong>02 / 处理设置</strong><span class="workspace-pill">原文件不覆盖</span></div><div class="opts"><div class="opt"><label>时间位置<span class="val">0 秒</span></label><input type="range" min="0" max="60" step="0.1"><div class="hint">拖动即可在画面上定位</div></div><div class="opt"><label>输出格式</label><select><option value="png">PNG（无损）</option><option value="jpg">JPG（体积小）</option></select></div><div class="opt"><label>输出分辨率</label><select><option value="1">原始分辨率</option><option value="2">2 倍（放大，不增细节）</option><option value="0.5">50%（缩小）</option></select></div><div class="opt"><label>批量间隔<span class="val"> 秒</span></label><input type="number" min="0.2" max="600" step="0.5"><div class="hint">每多少秒截一张，比如填 1 就是每秒一张</div></div><div class="opt"><label>最多截几张<span class="val"> 张</span></label><input type="number" min="1" max="300" step="1"><div class="hint">防止短视频间隔太小截出几百张</div></div></div></div><div class="workspace-stage"><div style="display: none; margin-top: 14px;"><video muted="true" playsinline="" preload="auto" style="max-width: 100%; max-height: 340px; border-radius: 8px; display: block; margin: 0px auto; background: rgb(0, 0, 0);"></video><div class="hint" style="margin-top: 8px; text-align: center;">拖入视频后拖动时间轴选帧</div></div></div><div class="workspace-supplement"><div><div class="btn-row" style="margin-top: -4px;"><button class="btn btn-sm btn-soft">截取当前帧</button></div></div></div><div class="btn-row workspace-actions primary-actions" data-primary-actions=""><button class="btn btn-lg">按间隔批量截帧</button></div><div class="prog"><div class="prog-top"><span>处理中…</span><b>0%</b></div><div class="prog-track" role="progressbar" aria-label="处理进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="prog-fill"></div></div></div><div class="errbox"></div><div class="result workspace-results" aria-label="输出文件与下载" aria-live="polite"><div class="result-hd">✓ 处理完成</div><div class="result-sum"></div><p class="workspace-footnote">图片显示缩略图；其他格式仅显示输出名称、格式和体积，内容请下载后查看。</p><div class="result-list"></div></div></div></div></div><section class="doc"><h2 id="what">这个工具做什么</h2><p>这个页面提供视频截帧：把视频拖到某一秒导出一张高清截图，也能按间隔批量截取整段。文件内容在浏览器内处理，本站不将所选文件上传到处理服务器。所需处理引擎已内置；可用文件大小和处理能力受浏览器、设备内存及文件格式限制。</p><h2 id="how">怎么用</h2><ol><li>把视频拖进来，拖时间轴定位到想要的那一帧</li><li>点「截取当前帧」导出 PNG 或 JPG，分辨率是原始画面</li><li>要批量抽帧就填间隔（比如每 1 秒一张）和最多几张</li><li>多张结果可以一次打包 ZIP 下载</li></ol><h2 id="scenarios">适用场景</h2><ul><li>给视频挑一张封面图，逐帧找最佳画面</li><li>教程配图，从录屏里抽关键步骤的截图</li><li>视频里有一帧是重要信息（PPT、图表），单独存下来</li><li>每隔几秒抽一张做缩略图预览</li></ul><h2 id="faq">常见问题</h2><div><details><summary>截出来的图是原始分辨率吗？</summary><p>是。直接把解码后的帧画到画布，不做缩放和二次压缩，等于拿到那一帧的完整像素。选 2 倍会放大但不会增加细节。</p></details><details><summary>时间轴精度够吗？</summary><p>滑条按 0.1 秒走，也可以在输入框里直接填 5.53 这样的小数。实际能定位到哪一帧取决于视频的帧率，30fps 下相邻帧差 0.033 秒。</p></details><details><summary>批量抽帧最多几张？</summary><p>默认上限 30 张，可以调到 300。截得越多越慢，因为每帧都要等视频 seek 完成。</p></details><details><summary>截出来的图会不会被重新压缩？</summary><p>不会。整条链路是「解码 → 画到 canvas → 导出」，中间没有二次编码。选 PNG 得到的是无损结果，选 JPG 只压这一次。</p></details><details><summary>截出来的图画质和原视频一样吗？</summary><p>一样。截帧是直接把解码后的原始像素画到画布上，不做二次压缩，等于拿到那一帧的原始分辨率。</p></details><details><summary>能截到小数点后几秒吗？</summary><p>能，时间轴精确到 0.1 秒，也可以直接在输入框里填 5.53 这样的值。</p></details><details><summary>为什么有些视频打不开？</summary><p>浏览器只能解它支持的编码。H.264 的 MP4 最稳，H.265、部分 MKV 和带 DRM 的视频会失败，先用播放器转成 MP4 再试。</p></details><details><summary>视频会上传吗？</summary><p>不会。视频只用浏览器的 video 元素在本地解码，文件始终在你电脑上。</p></details></div></section><div style="margin-top: 24px;"><div class="sec-hd"><h2 style="font-size: 15px;">相关工具</h2></div><div class="grid grid-3"><a class="card" href="media/audio-convert/"><span class="card-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4M8 7v10M12 4.5v15M16 7.5v9M20 10v4"></path></svg></span><span class="card-t">音频格式转换</span><span class="card-d">MP3 / WAV / M4A / OGG / FLAC 互转，可选比特率与采样率</span></a><a class="card" href="media/video-to-audio/"><span class="card-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.2"></rect><path d="m15.5 10.5 6-3v9l-6-3z"></path></svg></span><span class="card-t">视频提取音频</span><span class="card-d">从 MP4 / WebM / MOV 里把音轨抽出来，导出 MP3 或 WAV</span></a><a class="card" href="media/video-to-gif/"><span class="card-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.6" y="5" width="18.8" height="14" rx="2.4"></rect><path d="M10 10.4H8.4a1.9 1.9 0 0 0 0 3.8H10v-1.7"></path><path d="M12.4 10.4v3.8"></path><path d="M18.4 10.4H16v3.8h2.4v-1.9H17"></path></svg></span><span class="card-t">视频转 GIF</span><span class="card-d">截取片段生成动图，帧率、宽度、起止时间可调，纯本地编码</span></a></div></div><nav class="tool-pn" aria-label="同类工具切换"><a class="pn prev" href="media/gif-toolbox/"><span>← 上一个</span><b>GIF 工具箱</b></a><a class="pn next" href="media/audio-trim/"><span>下一个 →</span><b>音频剪辑</b></a></nav></div></main>
+
+
+
+<footer class="ftr">
+
+  <div class="wrap ftr-in">
+
+    <div class="ftr-col">
+
+      <div class="brand brand-sm">
+
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 100 100" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M3 21V6.2A3.2 3.2 0 0 1 6.2 3H21"/><path d="M79 3h14.8A3.2 3.2 0 0 1 97 6.2V21"/><path d="M97 79v14.8a3.2 3.2 0 0 1-3.2 3.2H79"/><path d="M21 97H6.2A3.2 3.2 0 0 1 3 93.8V79"/><circle cx="50" cy="50" r="24.6" stroke-dasharray="32.8 5.8" stroke-dashoffset="-2.9"/><circle cx="50" cy="50" r="18.4" fill="currentColor" stroke="none"/><path d="M50 3.2v20M50 76.8v20M3.2 50h20M76.8 50h20"/></svg></span>
+
+        <span class="brand-txt">Star工具箱</span>
+
+      </div>
+
+      <p class="ftr-note">文件内容在浏览器本地处理，本站不将所选文件上传到处理服务器。<br>所需处理引擎已内置，全部功能离线可用；缓存、站点存储和已下载文件由浏览器管理，关闭标签页不代表自动清除。</p>
+
+    </div>
+
+    <div class="ftr-col">
+
+      <h4>分类</h4>
+
+      <div id="ftrNav" class="ftr-links"></div>
+
+    </div>
+
+    <div class="ftr-col">
+
+      <h4>关于</h4>
+
+      <div class="ftr-links">
+
+        <a href="about/" data-link="about">隐私与技术说明</a>
+
+        <a href="about/#how" data-link="about-how">如何核验网络请求</a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="wrap ftr-bottom">
+
+    <span>© <span id="year"></span> Star工具箱 · 无需注册，永远免费</span>
+
+    <span class="ftr-badge">文件内容本地处理</span>
+
+  </div>
+
+</footer>
+
+
+
+<div class="toast-wrap" id="toastWrap" role="status" aria-live="polite"></div>
+
+
+
+<div class="modal" id="modal" hidden>
+
+  <div class="modal-bd" data-close></div>
+
+  <div class="modal-box" role="dialog" aria-modal="true" aria-label="搜索工具">
+
+    <div class="modal-search">
+
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+
+      <input id="searchInput" type="search" placeholder="搜索工具，例如 png、pdf、json…" autocomplete="off" spellcheck="false">
+
+      <kbd>ESC</kbd>
+
+    </div>
+
+    <div class="modal-list" id="searchList"></div>
+
+  </div>
+
+</div>
+
+
+
+<script>window.__STATIC__=true;</script>
+
+<script src="assets/analytics.js" defer></script>
+
+<script src="assets/app.js?v=2" defer></script>
+
+<script src="assets/ui-2026.js?v=2" defer></script>
+
+
+
+
+
+<script>
+
+if ('serviceWorker' in navigator) {
+
+  addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+
+}
+
+</script>
+
+</body>
+
+</html>
+

@@ -17,6 +17,8 @@ const tools = require('./lib/tools');
 const download = require('./lib/download');
 const systemTools = require('./lib/system-tools');
 const mole = require('./lib/mole');
+const offlineTools = require('./lib/offline-tools');
+const douyin = require('./lib/douyin');
 
 /** 仅允许这些协议由系统浏览器打开，白名单，防钓鱼 */
 const SAFE_URL = /^https?:\/\//i;
@@ -221,6 +223,20 @@ function registerIpc() {
   tools.register(ipcMain, mainWindow);
   // —— 下载 ——
   download.register(ipcMain, mainWindow);
+
+  // —— 内置工具：离线工具箱（本地静态站点 + 独立窗口）——
+  ipcMain.handle('offline:probe', async () => offlineTools.probe());
+  ipcMain.handle('offline:open', async () => {
+    try {
+      return await offlineTools.openWindow(mainWindow);
+    } catch (err) {
+      return { ok: false, error: String((err && err.message) || err) };
+    }
+  });
+
+  // —— 内置工具：影视短剧（MyDouyin.app，Apache-2.0）——
+  ipcMain.handle('douyin:probe', async () => douyin.probe());
+  ipcMain.handle('douyin:open', async () => douyin.launch());
 }
 
 app.whenReady().then(async () => {
@@ -237,9 +253,11 @@ app.whenReady().then(async () => {
 app.on('window-all-closed', () => {
   if (mpv) { try { mpv.destroy(); } catch (_) {} mpv = null; }
   mediaServer.clear();
+  offlineTools.stop();
   if (process.platform !== 'darwin') app.quit();
 });
 
 app.on('before-quit', () => {
   if (mpv) { try { mpv.destroy(); } catch (_) {} mpv = null; }
+  offlineTools.stop();
 });

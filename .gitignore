@@ -9,3 +9,8 @@ build/simulate_shots/
 build/macpack/
 build/*.log
 build/*.icns
+
+# 内置第三方程序体积大（~37MB），不进仓库。
+# 本地开发时手动放到 resources/helpers/mydouyin/；
+# CI 构建由 .github/workflows/build-mac.yml 的 Fetch 步骤按固定版本+校验和下载。
+resources/helpers/

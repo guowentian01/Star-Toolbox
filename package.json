@@ -1,6 +1,6 @@
 {
   "name": "star-toolbox",
-  "version": "0.6.0",
+  "version": "0.6.5",
   "description": "☆Star工具箱☆ · 跨平台媒体播放与工具箱（macOS 优先 / Windows 兼容）",
   "main": "src/main.js",
   "license": "GPL-3.0-or-later",
@@ -40,6 +40,16 @@
       "SOURCE-OFFER.txt",
       "licenses/**/*",
       "README.md"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/offline-tools",
+        "to": "offline-tools"
+      },
+      {
+        "from": "resources/helpers",
+        "to": "helpers"
+      }
     ],
     "directories": {
       "output": "release",
