@@ -19,6 +19,7 @@ const systemTools = require('./lib/system-tools');
 const mole = require('./lib/mole');
 const offlineTools = require('./lib/offline-tools');
 const douyin = require('./lib/douyin');
+const updater = require('./lib/updater');
 
 /** 仅允许这些协议由系统浏览器打开，白名单，防钓鱼 */
 const SAFE_URL = /^https?:\/\//i;
@@ -96,6 +97,8 @@ function buildMenu() {
     {
       label: '帮助',
       submenu: [
+        { label: '检查更新…', click: () => send('menu:update') },
+        { type: 'separator' },
         {
           label: '在线工具 ffee.me',
           click: () => shell.openExternal('https://ffee.me/zh/').catch(() => {})
@@ -237,10 +240,16 @@ function registerIpc() {
   // —— 内置工具：影视短剧（MyDouyin.app，Apache-2.0）——
   ipcMain.handle('douyin:probe', async () => douyin.probe());
   ipcMain.handle('douyin:open', async () => douyin.launch());
+
+  // —— 增量更新 ——
+  updater.register(ipcMain, mainWindow);
 }
 
 app.whenReady().then(async () => {
   await session.defaultSession.cookies.set({ url: 'http://localhost', name: 'star', value: '1' }).catch(() => {});
+  // 上次下载的更新在这里落地，避免覆盖运行中的 app.asar。
+  const applied = await updater.applyPending().catch(() => null);
+  if (applied && applied.error) console.warn('[updater] 应用更新失败：', applied.error);
   registerIpc();
   buildMenu();
   createWindow();

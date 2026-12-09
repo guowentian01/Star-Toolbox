@@ -503,10 +503,61 @@
       const info = await H.info();
       toast(`☆Star工具箱☆ v${info.version} · GPL-3.0-or-later`);
     }
+    else if (payload === 'menu:update') { await doUpdate(); }
   });
+
+  /* ---------- 检查更新 ---------- */
+  let updating = false;
+  function setUpdateStatus(text) {
+    const el = $('#update-status'); if (el) el.textContent = text || '';
+  }
+  async function doUpdate() {
+    if (updating) return;
+    updating = true;
+    try {
+      setUpdateStatus('正在检查…');
+      const r = await H.update.check();
+      if (!r.ok) { setUpdateStatus('检查失败'); toast('检查更新失败：' + r.error); return; }
+      if (!r.available) { setUpdateStatus('已是最新'); toast(`当前 v${r.current} 已是最新版本`); return; }
+
+      const mb = n => n ? (n / 1024 / 1024).toFixed(1) + ' MB' : '';
+      setUpdateStatus(`发现 v${r.latest}`);
+      toast(`发现新版本 v${r.latest}${r.notes ? '：' + r.notes : ''}`);
+
+      if (r.full) {
+        setUpdateStatus('需下载完整包');
+        const ok = confirm('本次更新涉及内置工具资源，需要下载完整安装包（约 ' + mb(r.fullSize) + '）。\n\n点「确定」打开下载页面，手动替换应用。');
+        if (ok) await H.update.release();
+        return;
+      }
+
+      const ok = confirm(`下载增量更新 v${r.latest}（约 ${mb(r.size)}）？\n\n下载完成后需重启应用生效。`);
+      if (!ok) return;
+
+      const stop = H.update.onProgress(p => setUpdateStatus(`下载 ${p}%`));
+      const dl = await H.update.download(r);
+      stop();
+      if (!dl.ok) { setUpdateStatus('下载失败'); toast('更新下载失败：' + dl.error); return; }
+
+      const inst = await H.update.install();
+      if (!inst.ok) { setUpdateStatus('安装失败'); toast(inst.error); return; }
+      setUpdateStatus('已就绪，重启生效');
+      if (confirm('更新已下载完成。现在重启应用以完成更新？')) {
+        await H.update.install();
+        // 主进程在下次启动时应用；此处仅提示用户手动退出重开（不强制杀进程）。
+        toast('请退出应用后重新打开，更新即可生效');
+      }
+    } catch (e) {
+      setUpdateStatus('出错');
+      toast('检查更新出错：' + (e && e.message || e));
+    } finally { updating = false; }
+  }
+  const btnUpdate = $('#btn-update');
+  if (btnUpdate) btnUpdate.addEventListener('click', doUpdate);
 
   /* ---------- 启动 ---------- */
   loadEnv();
   renderRecent();
   refreshDownloads();
+  H.update.status().then(s => { if (s.ready) setUpdateStatus('更新已就绪，重启生效'); }).catch(() => {});
 })();

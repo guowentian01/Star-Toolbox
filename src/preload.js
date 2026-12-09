@@ -128,10 +128,24 @@ contextBridge.exposeInMainWorld('starHost', {
     open: () => call('douyin:open')
   },
 
+  // 增量更新（GitHub Releases）
+  update: {
+    check: () => call('update:check'),
+    download: (info) => call('update:download', info),
+    install: () => call('update:install'),
+    status: () => call('update:status'),
+    release: () => call('update:release'),
+    onProgress: (callback) => {
+      const listener = (_e, pct) => { if (typeof callback === 'function') callback(pct); };
+      ipcRenderer.on('update:progress', listener);
+      return () => ipcRenderer.removeListener('update:progress', listener);
+    }
+  },
+
   // 菜单事件（主进程菜单 → 渲染层）
   onMenu: (callback) => {
     const handler = (payload) => { if (typeof callback === 'function') callback(payload); };
-    const channels = ['menu:openMedia', 'menu:openFolder', 'menu:mpvStop', 'menu:mpvQuit', 'app:about'];
+    const channels = ['menu:openMedia', 'menu:openFolder', 'menu:mpvStop', 'menu:mpvQuit', 'app:about', 'menu:update'];
     channels.forEach(ch => ipcRenderer.on(ch, handler));
     return () => channels.forEach(ch => ipcRenderer.removeListener(ch, handler));
   }
