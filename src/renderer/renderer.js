@@ -554,6 +554,8 @@
   }
   const btnUpdate = $('#btn-update');
   if (btnUpdate) btnUpdate.addEventListener('click', doUpdate);
+  const tileUpdate = $('#tile-update');
+  if (tileUpdate) tileUpdate.addEventListener('click', doUpdate);
 
   /* ---------- 启动 ---------- */
   loadEnv();
