@@ -31,6 +31,7 @@ const crypto = require('node:crypto');
 const { execFile } = require('node:child_process');
 
 const REPO = 'guowentian01/Star-Toolbox';
+const API_BASE = `https://api.github.com/repos/${REPO}/releases`;
 const BASE = `https://github.com/${REPO}/releases/latest/download`;
 const MANIFEST = process.platform === 'win32' ? 'update-win.json' : 'update-mac.json';
 const TIMEOUT = 20000;
@@ -55,16 +56,18 @@ function compareVersion(a, b) {
   return 0;
 }
 
-/** 跟随 GitHub 302 到 release-assets.githubusercontent.com */
+/** 跟随 302；octet-stream 头让 api asset 端点返回文件内容而非 JSON 元数据 */
 function get(url, redirects = 0) {
   return new Promise((resolve, reject) => {
     if (redirects > 5) return reject(new Error('重定向次数过多'));
-    const req = https.get(url, { headers: { 'User-Agent': 'StarToolbox-Updater', 'Accept': '*/*' } }, res => {
+    const req = https.get(url, {
+      headers: { 'User-Agent': 'StarToolbox-Updater', 'Accept': 'application/octet-stream' }
+    }, res => {
       if ([301, 302, 303, 307, 308].includes(res.statusCode) && res.headers.location) {
         res.resume();
         return resolve(get(res.headers.location, redirects + 1));
       }
-      if (res.statusCode !== 200) {
+      if (res.statusCode !== 200 && res.statusCode !== 206) {
         res.resume();
         return reject(new Error(`HTTP ${res.statusCode}`));
       }
@@ -75,9 +78,31 @@ function get(url, redirects = 0) {
   });
 }
 
+/** 从 api.github.com 拉 Release 元数据，按文件名解析 asset 下载 URL（api 通道稳定，github.com 直链常超时） */
+async function resolveAssetUrl(fileName) {
+  try {
+    const res = await new Promise((resolve, reject) => {
+      const req = https.get(`${API_BASE}/latest`, {
+        headers: { 'User-Agent': 'StarToolbox-Updater', 'Accept': 'application/vnd.github+json' }
+      }, r => {
+        if (r.statusCode !== 200) { r.resume(); return reject(new Error(`HTTP ${r.statusCode}`)); }
+        resolve(r);
+      });
+      req.setTimeout(TIMEOUT, () => req.destroy(new Error('请求超时')));
+      req.on('error', reject);
+    });
+    const chunks = [];
+    for await (const c of res) chunks.push(c);
+    const meta = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+    const asset = (meta.assets || []).find(a => a.name.toLowerCase() === fileName.toLowerCase());
+    if (asset) return `${API_BASE}/assets/${asset.id}`;
+  } catch (_) { /* 元数据拉取失败则回退到 github.com 直链 */ }
+  return `${BASE}/${encodeURIComponent(fileName)}`;
+}
+
 async function check() {
   try {
-    const res = await get(`${BASE}/${MANIFEST}`);
+    const res = await get(await resolveAssetUrl(MANIFEST));
     const chunks = [];
     for await (const c of res) chunks.push(c);
     const info = JSON.parse(Buffer.concat(chunks).toString('utf8'));
@@ -112,7 +137,7 @@ async function download(info, onProgress) {
 
   try {
     fs.mkdirSync(d.root, { recursive: true });
-    const res = await get(`${BASE}/${encodeURIComponent(asset.name)}`);
+    const res = await get(await resolveAssetUrl(asset.name));
     const total = Number(asset.size) || Number(res.headers['content-length']) || 0;
     const tmp = `${d.pending}.part`;
     const out = fs.createWriteStream(tmp);
