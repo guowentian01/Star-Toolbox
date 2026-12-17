@@ -133,3 +133,21 @@ code{background:var(--brand-soft);padding:1px 6px;border-radius:6px;font-size:12
   max-height:260px;overflow:auto;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap}
 .cmd-line{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;
   font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--brand);flex:1;user-select:all}
+
+/* 小幕聚合播放器入口页 */
+.xm-hero{display:flex;gap:22px;align-items:center;background:var(--card);border:1px solid var(--line);
+  border-radius:18px;padding:26px 28px;margin-bottom:16px;box-shadow:var(--shadow)}
+.xm-hero .xm-logo{width:92px;height:92px;border-radius:20px;object-fit:cover;background:var(--brand-soft);flex:none}
+.xm-hero h2{font-size:24px;margin:0 0 8px;letter-spacing:-.02em}
+.xm-hero p.muted{margin:0;max-width:620px;line-height:1.7}
+.xm-launch{display:flex;align-items:center;gap:20px;justify-content:space-between;flex-wrap:wrap;
+  background:var(--brand);color:#fff;border-radius:16px;padding:20px 26px;margin-bottom:12px}
+.xm-launch strong{font-size:16px}
+.xm-launch p.muted{color:#d6e6dc;margin:4px 0 0;font-size:12.5px}
+.xm-launch .btn.primary{background:#c2ff23;color:#10140b;border-color:#c2ff23;font-weight:700;white-space:nowrap}
+.xm-launch .btn.primary:hover{background:#b4f20e;opacity:1;color:#10140b}
+.xm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.xm-grid .tool-card{margin:0}
+.xm-grid h3{font-size:13.5px;margin:0 0 8px}
+.xm-grid p{color:var(--muted);font-size:12px;line-height:1.7;margin:0}
+@media(max-width:760px){.xm-grid{grid-template-columns:1fr}.xm-hero{flex-direction:column;text-align:center}}

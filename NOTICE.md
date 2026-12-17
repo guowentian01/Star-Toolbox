@@ -109,3 +109,10 @@
 - 调用方式：由主进程 `spawn` 其 `Contents/MacOS/MyDouyin` 作为**独立进程**启动（`src/lib/douyin.js`），与主程序无进程内耦合。
 - 网络行为：该程序是在线影视客户端，**需要联网**；内容与账号均来自各平台官方接口，工具箱仅提供启动入口，不代理、不缓存、不改变其行为。
 - 授权范围提示：本项目与抖音、红果短剧、字节跳动、哔哩哔哩、YouTube/Google、人人视频均无任何官方关联。使用者应仅以个人账号合理观看并遵守各平台服务条款。
+
+**(3) 小幕聚合播放器（`resources/helpers/xiaomu/`）**
+
+- 程序：**小幕 Xiaomu 0.11.4**（<https://github.com/arixbit/xiaomu-desktop>），许可 **MIT License**，完整许可文本随包于 `resources/helpers/xiaomu/LICENSE-Xiaomu.txt`。
+- 分发方式：以官方发布的 macOS arm64 构建（`Xiaomu.app`）**原样**随包，**未修改任何代码**，按 MIT 许可证保留版权与许可声明。其自带的第三方依赖声明随包于 `THIRD_PARTY_NOTICES-Xiaomu.txt`（libmpv / drpy2 等遵循各自许可证，上游不随仓库分发）。
+- 调用方式：由主进程 `spawn` 其 `Contents/MacOS/Xiaomu` 作为**独立进程**启动（`src/lib/xiaomu.js`），与主程序无进程内耦合。
+- 内容与责任：小幕只是播放器，不提供、不收录、不分发任何影视内容；配置与片源由使用者自己提供，使用后果由使用者承担。工具箱仅提供启动入口，不代理、不缓存、不改变其行为。

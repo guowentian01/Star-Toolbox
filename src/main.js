@@ -19,6 +19,7 @@ const systemTools = require('./lib/system-tools');
 const mole = require('./lib/mole');
 const offlineTools = require('./lib/offline-tools');
 const douyin = require('./lib/douyin');
+const xiaomu = require('./lib/xiaomu');
 const updater = require('./lib/updater');
 
 /** 仅允许这些协议由系统浏览器打开，白名单，防钓鱼 */
@@ -240,6 +241,10 @@ function registerIpc() {
   // —— 内置工具：影视短剧（MyDouyin.app，Apache-2.0）——
   ipcMain.handle('douyin:probe', async () => douyin.probe());
   ipcMain.handle('douyin:open', async () => douyin.launch());
+
+  // —— 内置工具：小幕聚合播放器（Xiaomu.app，MIT）——
+  ipcMain.handle('xiaomu:probe', async () => xiaomu.probe());
+  ipcMain.handle('xiaomu:open', async () => xiaomu.launch());
 
   // —— 增量更新 ——
   updater.register(ipcMain, mainWindow);

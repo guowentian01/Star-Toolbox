@@ -42,6 +42,9 @@ GPL-3.0-or-later。衍生改动同许可证。完整 GPL 声明见 `NOTICE.md`�
   全部资源本地化，**断网可用**。主进程起一个只监听 `127.0.0.1` 的静态服务，独立窗口加载
 - **影视短剧**：内置 **MyDouyin 0.2.97**（Apache-2.0 开源，红果短剧 / 抖音 / TikTok / B站 /
   YouTube / 人人视频 / TVBox / 番茄小说 八合一），独立进程启动，需联网
+- **小幕聚合播放器**：内置 **小幕 0.11.4**（MIT 开源），独立页面 + 独立进程启动。本地视频、
+  私人媒体库（Emby / Jellyfin）、跨站搜索、播放中换源、IPTV 直播、弹幕追剧一站聚合；
+  不内置片源，配置由使用者自备，数据只存本机
 - **检查更新**：从 GitHub Releases 拉取 `update-mac.json`，对比版本后下载增量包（只含 `app.asar`，
   约 22 MB，而非 141 MB 完整 dmg），SHA256 校验通过后重启生效；工具资源变更时清单标 `full=true`，
   转为提示手动下载完整包。入口在页脚「检查更新」或「帮助 → 检查更新」
@@ -83,6 +86,18 @@ mkdir -p resources/helpers/mydouyin
 tar -xzf /tmp/mydouyin.tar.gz -C resources/helpers/mydouyin
 chmod +x resources/helpers/mydouyin/MyDouyin.app/Contents/MacOS/MyDouyin
 cp licenses/MyDouyin-Apache-2.0.txt resources/helpers/mydouyin/LICENSE-MyDouyin.txt
+
+# 小幕聚合播放器（MIT，arm64）
+VERSION=0.11.4
+SHA=be7238d1f20bc03650787fd41305314d209e389eb8c77fd6bf76b6265d7d192c
+curl -fL -o /tmp/xiaomu.zip \
+  "https://github.com/arixbit/xiaomu-desktop/releases/download/v${VERSION}/xiaomu-${VERSION}-macos-arm64.zip"
+echo "${SHA}  /tmp/xiaomu.zip" | shasum -a 256 -c -
+mkdir -p resources/helpers/xiaomu
+unzip -q -o /tmp/xiaomu.zip -d /tmp/xiaomu-out -x '__MACOSX/*' '*/._*'
+cp -R /tmp/xiaomu-out/Xiaomu.app resources/helpers/xiaomu/
+chmod +x resources/helpers/xiaomu/Xiaomu.app/Contents/MacOS/Xiaomu
+cp licenses/Xiaomu-MIT.txt resources/helpers/xiaomu/LICENSE-Xiaomu.txt
 ```
 
 `resources/offline-tools/` 随仓库一起提供，无需额外准备。

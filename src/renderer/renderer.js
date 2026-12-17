@@ -95,6 +95,29 @@
     }
   }
 
+  async function openXiaomu() {
+    const st = $('#xiaomu-status');
+    try {
+      const r = await H.xiaomu.open();
+      if (r && r.ok) {
+        const msg = '小幕已在独立窗口启动。首次运行若提示「无法验证开发者」，请到「系统设置 → 隐私与安全性」点「仍要打开」。';
+        if (st) { st.textContent = msg; st.classList.remove('error'); }
+        toast('小幕聚合播放器已启动');
+      } else {
+        const msg = (r && r.error) || '启动失败';
+        if (st) { st.textContent = msg; st.classList.add('error'); }
+        toast(msg);
+      }
+    } catch (err) {
+      const msg = '启动失败：' + String((err && err.message) || err);
+      if (st) { st.textContent = msg; st.classList.add('error'); }
+      toast(msg);
+    }
+  }
+
+  const btnXiaomuLaunch = $('#xiaomu-launch');
+  if (btnXiaomuLaunch) btnXiaomuLaunch.addEventListener('click', openXiaomu);
+
   const tileOffline = $('#tile-offline');
   const tileDouyin = $('#tile-douyin');
   const btnOffline = $('#open-offline');

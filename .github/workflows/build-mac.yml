@@ -59,6 +59,24 @@ jobs:
           du -sh resources/helpers
           ls -la resources/helpers/mydouyin
 
+      # 内置小幕聚合播放器：MIT 开源，arm64 官方构建，按 SHA256 下载校验，不入仓库。
+      - name: Fetch Xiaomu.app (macOS arm64, pinned, MIT)
+        run: |
+          set -euo pipefail
+          VERSION=0.11.4
+          SHA=be7238d1f20bc03650787fd41305314d209e389eb8c77fd6bf76b6265d7d192c
+          URL="https://github.com/arixbit/xiaomu-desktop/releases/download/v${VERSION}/xiaomu-${VERSION}-macos-arm64.zip"
+          mkdir -p resources/helpers/xiaomu
+          curl -fL --retry 5 --retry-delay 3 --retry-all-errors -o /tmp/xiaomu.zip "$URL"
+          echo "${SHA}  /tmp/xiaomu.zip" | shasum -a 256 -c -
+          unzip -q -o /tmp/xiaomu.zip -d /tmp/xiaomu-out -x '__MACOSX/*' '*/._*'
+          cp -R /tmp/xiaomu-out/Xiaomu.app resources/helpers/xiaomu/
+          chmod +x resources/helpers/xiaomu/Xiaomu.app/Contents/MacOS/Xiaomu
+          cp licenses/Xiaomu-MIT.txt resources/helpers/xiaomu/LICENSE-Xiaomu.txt
+          cp resources/helpers/xiaomu/Xiaomu.app/Contents/Resources/THIRD_PARTY_NOTICES.txt resources/helpers/xiaomu/THIRD_PARTY_NOTICES-Xiaomu.txt
+          du -sh resources/helpers/xiaomu
+          ls -la resources/helpers/xiaomu/Xiaomu.app/Contents/MacOS/Xiaomu
+
       - name: Build macOS arm64 dmg
         run: npm run dist:mac
 
@@ -72,11 +90,17 @@ jobs:
           test -x "$APP/Contents/Resources/helpers/mydouyin/MyDouyin.app/Contents/MacOS/MyDouyin" \
             || { echo "::error::MyDouyin 未打进 app 或不可执行"; exit 1; }
           codesign -dv --verbose=2 "$APP/Contents/Resources/helpers/mydouyin/MyDouyin.app/Contents/MacOS/MyDouyin" 2>&1 || true
+          test -x "$APP/Contents/Resources/helpers/xiaomu/Xiaomu.app/Contents/MacOS/Xiaomu" \
+            || { echo "::error::小幕播放器未打进 app 或不可执行"; exit 1; }
           du -sh "$APP/Contents/Resources/offline-tools" "$APP/Contents/Resources/helpers"
 
       # 增量包：只含程序代码（app.asar），不含 Electron 运行时与内置工具资源。
       # full=false 表示这次只改了程序代码，客户端可直接下载替换 app.asar。
+      # 新增内置工具资源时需把仓库变量 FULL_UPDATE 设为 1（0.6.9 内置小幕即为 full），
+      # 让客户端提示手动下载完整包；仅改程序代码时把该变量留空即可走增量。
       - name: Build incremental patch + manifest
+        env:
+          FULL_UPDATE: ${{ vars.FULL_UPDATE }}
         run: |
           set -euo pipefail
           APP=$(find release -maxdepth 2 -name "*.app" -type d | head -1)
@@ -95,7 +119,9 @@ jobs:
           const manifest = {
             version,
             date: new Date().toISOString().slice(0, 10),
-            notes: '程序代码更新，增量包约 ' + (Number(patchSize) / 1048576).toFixed(1) + ' MB',
+            notes: full
+              ? '新增内置「小幕」聚合播放器（MIT 开源），需下载完整安装包以包含新工具资源。'
+              : '程序代码更新，增量包约 ' + (Number(patchSize) / 1048576).toFixed(1) + ' MB',
             full,
             patch: { name: patch, size: Number(patchSize), sha256: patchSha },
             fullPackage: { name: 'StarToolbox-' + version + '-arm64.dmg', size: Number(dmgSize), sha256: dmgSha }

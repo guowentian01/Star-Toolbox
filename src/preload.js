@@ -127,6 +127,10 @@ contextBridge.exposeInMainWorld('starHost', {
     probe: () => call('douyin:probe'),
     open: () => call('douyin:open')
   },
+  xiaomu: {
+    probe: () => call('xiaomu:probe'),
+    open: () => call('xiaomu:open')
+  },
 
   // 增量更新（GitHub Releases）
   update: {
