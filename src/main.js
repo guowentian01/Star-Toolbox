@@ -242,7 +242,7 @@ function registerIpc() {
   ipcMain.handle('douyin:probe', async () => douyin.probe());
   ipcMain.handle('douyin:open', async () => douyin.launch());
 
-  // —— 内置工具：小幕聚合播放器（Xiaomu.app，MIT）——
+  // —— 内置工具：Star聚合播放器（Xiaomu.app，MIT）——
   ipcMain.handle('xiaomu:probe', async () => xiaomu.probe());
   ipcMain.handle('xiaomu:open', async () => xiaomu.launch());
 

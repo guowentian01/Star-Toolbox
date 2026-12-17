@@ -1,5 +1,5 @@
 /*!
- * ☆Star工具箱☆ · 小幕聚合播放器（内置 Xiaomu.app 启动器）
+ * ☆Star工具箱☆ · Star聚合播放器（内置 Xiaomu.app 启动器）
  * GPL-3.0-or-later · star
  *
  * 小幕（arixbit/xiaomu-desktop）是 MIT 开源桌面播放器，v0.11.4 arm64 版
@@ -47,13 +47,13 @@ function launch() {
   if (!fs.existsSync(bin)) {
     return Promise.resolve({
       ok: false,
-      error: '未找到内置小幕播放器。若使用安装包，请重新安装完整版本。'
+      error: '未找到内置播放器。若使用安装包，请重新安装完整版本。'
     });
   }
   if (process.platform !== 'darwin') {
     return Promise.resolve({
       ok: false,
-      error: '内置小幕播放器目前仅提供 macOS（Apple Silicon）版本。'
+      error: '内置播放器目前仅提供 macOS（Apple Silicon）版本。'
     });
   }
 

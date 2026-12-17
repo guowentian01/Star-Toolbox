@@ -134,7 +134,7 @@ code{background:var(--brand-soft);padding:1px 6px;border-radius:6px;font-size:12
 .cmd-line{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;
   font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--brand);flex:1;user-select:all}
 
-/* 小幕聚合播放器入口页 */
+/* Star聚合播放器入口页 */
 .xm-hero{display:flex;gap:22px;align-items:center;background:var(--card);border:1px solid var(--line);
   border-radius:18px;padding:26px 28px;margin-bottom:16px;box-shadow:var(--shadow)}
 .xm-hero .xm-logo{width:92px;height:92px;border-radius:20px;object-fit:cover;background:var(--brand-soft);flex:none}
@@ -151,3 +151,17 @@ code{background:var(--brand-soft);padding:1px 6px;border-radius:6px;font-size:12
 .xm-grid h3{font-size:13.5px;margin:0 0 8px}
 .xm-grid p{color:var(--muted);font-size:12px;line-height:1.7;margin:0}
 @media(max-width:760px){.xm-grid{grid-template-columns:1fr}.xm-hero{flex-direction:column;text-align:center}}
+
+/* 关于 / 版本历史 */
+.about-head{display:flex;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);
+  border-radius:18px;padding:22px 26px;box-shadow:var(--shadow)}
+.about-mark{width:64px;height:64px;border-radius:16px;object-fit:contain;background:var(--brand-soft);flex:none}
+.about-title{font-size:20px;font-weight:600;margin:0 0 4px}
+.about-ver{font-size:13px;color:var(--muted);font-weight:400;margin-left:8px}
+.ver-timeline{border-left:2px solid var(--brand-soft);margin-left:6px;padding-left:0}
+.ver-item{position:relative;padding:0 0 20px 20px}
+.ver-item:before{content:'';position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--brand)}
+.ver-v{font-weight:600;font-size:15px;color:var(--brand)}
+.ver-d{color:var(--muted);font-size:12px;margin-left:10px}
+.ver-desc{color:var(--ink);font-size:13px;line-height:1.7;margin-top:4px;max-width:76ch}
+@media(max-width:760px){.about-head{flex-direction:column;text-align:center}}

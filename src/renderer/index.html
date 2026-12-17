@@ -16,11 +16,12 @@
     <nav class="nav" id="nav">
       <button class="nav-item active" data-view="home">首页</button>
       <button class="nav-item" data-view="media">媒体播放</button>
-      <button class="nav-item" data-view="xiaomu">小幕聚合播放器</button>
+      <button class="nav-item" data-view="xiaomu">Star聚合播放器</button>
       <button class="nav-item" data-view="doc">文档编辑</button>
       <button class="nav-item" data-view="download">下载</button>
       <button class="nav-item" data-view="files">文件工具</button>
       <button class="nav-item" data-view="clean">系统清理</button>
+      <button class="nav-item" data-view="about">关于</button>
     </nav>
     <div class="top-actions">
       <button class="icon-btn" id="btn-env" title="运行环境检测">⚙</button>
@@ -54,8 +55,9 @@
         <button class="tile" id="tile-online"><img class="tile-ic" src="assets/icons/hero.png" alt=""><span class="tile-name">在线工具</span><span class="tile-hint">ffee.me · 1000+ 免费工具 ↗</span></button>
         <button class="tile" id="tile-offline"><img class="tile-ic" src="assets/icons/toolbox.svg" alt=""><span class="tile-name">离线工具箱</span><span class="tile-hint">75 个工具 · 完全离线</span></button>
         <button class="tile" id="tile-douyin"><img class="tile-ic" src="assets/icons/video-file.png" alt=""><span class="tile-name">影视短剧</span><span class="tile-hint">红果 / 抖音 / B站 · 需联网</span></button>
-        <button class="tile" data-goto="xiaomu"><img class="tile-ic" src="assets/icons/media.png" alt=""><span class="tile-name">小幕聚合播放器</span><span class="tile-hint">本地 / IPTV / 跨站 · 开源</span></button>
+        <button class="tile" data-goto="xiaomu"><img class="tile-ic" src="assets/icons/brand.png" alt=""><span class="tile-name">Star聚合播放器</span><span class="tile-hint">本地 / IPTV / 跨站 · 开源</span></button>
         <button class="tile" id="tile-update"><img class="tile-ic" src="assets/icons/hero.png" alt=""><span class="tile-name">检查更新</span><span class="tile-hint">有新版时一键增量更新 ↗</span></button>
+        <button class="tile" data-goto="about"><img class="tile-ic" src="assets/icons/brand.png" alt=""><span class="tile-name">关于 / 版本历史</span><span class="tile-hint">查看每个版本更新了什么</span></button>
       </div>
     </section>
 
@@ -76,19 +78,19 @@
       <div class="status" id="media-status"></div>
     </section>
 
-    <!-- 小幕聚合播放器 -->
+    <!-- Star聚合播放器 -->
     <section class="view" id="view-xiaomu">
       <div class="xm-hero">
-        <img class="xm-logo" src="assets/icons/video-file.png" alt="小幕">
+        <img class="xm-logo" src="assets/icons/brand.png" alt="Star聚合播放器">
         <div>
           <p class="eyebrow">内置独立工具 · MIT 开源</p>
-          <h2>小幕 聚合播放器</h2>
+          <h2>Star 聚合播放器</h2>
           <p class="muted">一个入口，聚合你的所有片源。本地视频、私人媒体库、跨站搜索、IPTV 直播、弹幕追剧一站聚合。基于 MIT 协议的开源项目（v0.11.4），原样内置、未改其代码。</p>
         </div>
       </div>
       <div class="xm-launch">
         <div>
-          <strong>启动小幕</strong>
+          <strong>启动播放器</strong>
           <p class="muted">在独立窗口打开播放器，不占用工具箱主程序。片源由你自己提供，程序不内置任何影视内容。</p>
         </div>
         <button class="btn primary" id="xiaomu-launch">▶ 启动播放器</button>
@@ -103,7 +105,7 @@
         <div class="tool-card"><h3>🔒 数据在本机</h3><p>配置、历史、追剧只保存在本地，不上传任何服务器；不内置片源，用得安心。</p></div>
       </div>
       <div class="muted" style="line-height:1.9;margin-top:6px">
-        首次播放需自备 TVBox 配置或 IPTV 频道表，在「片源管理」里导入；只播本地视频则无需任何配置。macOS 首次启动若提示「无法验证开发者」，到「系统设置 → 隐私与安全性」点「仍要打开」。小幕采用 MIT 许可证，版权归原作者 arixbit；第三方依赖（libmpv / drpy2 等）遵循各自许可证，见随包 THIRD_PARTY_NOTICES。
+        首次播放需自备 TVBox 配置或 IPTV 频道表，在「片源管理」里导入；只播本地视频则无需任何配置。macOS 首次启动若提示「无法验证开发者」，到「系统设置 → 隐私与安全性」点「仍要打开」。播放器内核采用 MIT 许可证，版权归原作者 arixbit；第三方依赖（libmpv / drpy2 等）遵循各自许可证，见随包 THIRD_PARTY_NOTICES。
       </div>
     </section>
 
@@ -250,6 +252,21 @@
           <div class="file-list" id="mole-history-list"><span class="muted">点击「刷新历史」查看</span></div>
         </div>
       </div>
+    </section>
+
+    <!-- 关于 / 版本历史 -->
+    <section class="view" id="view-about">
+      <h2>关于 ☆Star工具箱☆</h2>
+      <div class="about-head">
+        <img class="about-mark" src="assets/icons/brand.png" alt="Star工具箱">
+        <div>
+          <p class="about-title">☆Star工具箱☆ <span class="about-ver">0.7.10</span></p>
+          <p class="muted" style="margin:0">把文件打开，把事情做完。文档在本机处理，退出即停止运行。GPL-3.0-or-later。</p>
+        </div>
+      </div>
+      <h2 style="margin-top:26px">版本更新历史</h2>
+      <div class="ver-timeline" id="ver-timeline"></div>
+      <p class="muted" style="margin-top:22px">开源许可 GPL-3.0-or-later · 内置第三方组件（MyDouyin Apache-2.0、小幕 MIT、mpv / FFmpeg 等）的许可与来源见 NOTICE.md、THIRD-PARTY.md。</p>
     </section>
   </main>
 

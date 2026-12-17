@@ -100,9 +100,9 @@
     try {
       const r = await H.xiaomu.open();
       if (r && r.ok) {
-        const msg = '小幕已在独立窗口启动。首次运行若提示「无法验证开发者」，请到「系统设置 → 隐私与安全性」点「仍要打开」。';
+        const msg = '播放器已在独立窗口启动。首次运行若提示「无法验证开发者」，请到「系统设置 → 隐私与安全性」点「仍要打开」。';
         if (st) { st.textContent = msg; st.classList.remove('error'); }
-        toast('小幕聚合播放器已启动');
+        toast('Star聚合播放器已启动');
       } else {
         const msg = (r && r.error) || '启动失败';
         if (st) { st.textContent = msg; st.classList.add('error'); }
@@ -513,6 +513,30 @@
   }));
   $('#mole-link').addEventListener('click', (e) => { e.preventDefault(); H.openExternal('https://github.com/tw93/Mole'); });
 
+  /* ---------- 关于 / 版本历史 ---------- */
+  const VERSION_HISTORY = [
+    ['0.7.10','2026-12-17','顶栏新增「关于」，完整列出每个版本的升级内容；聚合播放器从「文件工具」提到顶栏，与媒体、文档、工具并列；两端统一更名为「Star聚合播放器」并换成 Star工具箱 图标。'],
+    ['0.6.9','2026-12-17','内置「Star聚合播放器」（MIT 开源内核 v0.11.4）：独立入口页与启动按钮，本地视频、跨站搜索、IPTV 直播、弹幕追剧一站聚合。'],
+    ['0.6.8','2026-12-09','修复「检查更新失败」（.NET 默认 TLS 1.0/1.1 与 GitHub 要求 TLS 1.2+ 冲突）；exe 嵌入真实版本号，更新后正确显示「已是最新版本」。'],
+    ['0.6.7','2026-12-09','检查更新流程验证版，Windows 与 Mac 两端实测。'],
+    ['0.6.6','2026-12-09','两端新增「检查更新」：从 GitHub Releases 拉取清单，增量包只含程序代码（约 2–22MB），SHA256 校验后重启生效。'],
+    ['0.6.4','2026-12-08','修正影视短剧 HEVC 扩展说明为「先试播再判断」；MyDouyin 升至 0.2.97。'],
+    ['0.6.3','2026-12-08','用 MyDouyin 0.2.96（八合一影视客户端，Apache-2.0）替换原红果短剧播放器。'],
+    ['0.6.2','2026-12-07','清除离线工具箱页脚的原站备案号，118 个页面全部处理。'],
+    ['0.6.1','2026-12-07','离线工具箱首页与主程序品牌图标统一为 GX 玻璃图标，版本号统一。'],
+    ['0.6.0','2026-12-04','支持 macOS arm64 打包；修复 ADPCM 音轨无声（自动转 AAC）。'],
+    ['0.4.4','2026-11-19','首个公开版本：呈现 ☆Star工具箱☆ 品牌与 GX 图标。']
+  ];
+  function renderAbout() {
+    const box = $('#ver-timeline'); if (!box || box.dataset.done) return;
+    box.dataset.done = '1';
+    box.innerHTML = VERSION_HISTORY.map(([v, d, desc]) =>
+      `<div class="ver-item"><div><span class="ver-v">${v}</span><span class="ver-d">${d}</span></div><div class="ver-desc">${desc}</div></div>`
+    ).join('');
+  }
+  $$('.nav-item').forEach(b => { if (b.dataset.view === 'about') b.addEventListener('click', renderAbout); });
+  $$('[data-goto="about"]').forEach(b => b.addEventListener('click', renderAbout));
+
   /* ---------- 菜单事件 ---------- */
   H.onMenu(async (payload) => {
     if (payload === 'menu:openMedia') {
@@ -523,8 +547,7 @@
     } else if (payload === 'menu:mpvStop') { await H.mpv.stop(); toast('已停止'); }
     else if (payload === 'menu:mpvQuit') { await H.mpv.quit(); toast('mpv 已退出'); }
     else if (payload === 'app:about') {
-      const info = await H.info();
-      toast(`☆Star工具箱☆ v${info.version} · GPL-3.0-or-later`);
+      goto('about'); renderAbout();
     }
     else if (payload === 'menu:update') { await doUpdate(); }
   });
